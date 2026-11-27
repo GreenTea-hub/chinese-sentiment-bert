@@ -208,11 +208,12 @@ def eval_absa(model, dataset, device):
     """
     model.eval()
     loader = DataLoader(dataset, batch_size=1, shuffle=False)
-    pred_spans_all, gold_spans_all = [], []
+    pred_spans_all, pred_pols_all = [], []
+    gold_spans_all, gold_pols_all = [], []
     for batch in loader:
         ids = batch["input_ids"].to(device)
         mask = batch["attention_mask"].to(device)
-        ex_logits, _ = model(ids, mask, return_spans=True)
+        ex_logits, pol_logits = model(ids, mask, return_spans=True)
         pred = ex_logits.argmax(dim=-1).cpu()[0]  # (L,)
         L = int(mask[0].sum().item())
         tags = pred[:L].tolist()
@@ -225,13 +226,26 @@ def eval_absa(model, dataset, device):
                 cur = None
         if cur is not None:
             spans.append((cur, L))
+        if pol_logits is not None:
+            pred_pols = pol_logits.argmax(dim=-1).cpu().tolist()[:len(spans)]
+        else:
+            pred_pols = []
         pred_spans_all.append(spans)
-        gold_spans_all.append(dataset.samples[len(pred_spans_all) - 1].aspect_spans)
-    return compute_aspect_metrics(pred_spans_all, gold_spans_all)
+        pred_pols_all.append(pred_pols)
+        sample = dataset.samples[len(pred_spans_all) - 1]
+        gold_spans_all.append(sample.aspect_spans)
+        gold_pols_all.append(sample.aspect_polarities)
+    return compute_aspect_metrics(pred_spans_all, gold_spans_all,
+                                  pred_pols_all, gold_pols_all)
 
 
-def compute_aspect_metrics(pred_spans, gold_spans):
-    """计算 ATE 与 Aspect-level 指标（token span 完全匹配）。"""
+def compute_aspect_metrics(pred_spans, gold_spans, pred_pols=None,
+                           gold_pols=None):
+    """计算 ATE 与 Aspect-level 指标（token span 完全匹配）。
+
+    ATE-F1 只要求方面 span 抽对；Aspect-level F1 要求 span 与极性同时正确。
+    未提供极性时（如仅有抽取结果），aspect_f1 退化为 ate_f1。
+    """
     n_pred = sum(len(s) for s in pred_spans)
     n_gold = sum(len(s) for s in gold_spans)
     n_correct = 0
@@ -243,8 +257,26 @@ def compute_aspect_metrics(pred_spans, gold_spans):
     p = n_correct / n_pred if n_pred else 0.0
     r = n_correct / n_gold if n_gold else 0.0
     f1 = 2 * p * r / (p + r) if (p + r) else 0.0
-    return {"ate_precision": round(p, 4), "ate_recall": round(r, 4),
-            "ate_f1": round(f1, 4), "aspect_f1": round(f1, 4)}
+    result = {"ate_precision": round(p, 4), "ate_recall": round(r, 4),
+              "ate_f1": round(f1, 4)}
+    if pred_pols is not None and gold_pols is not None:
+        n_correct_pair = 0
+        for ps, pp, gs, gp in zip(pred_spans, pred_pols, gold_spans, gold_pols):
+            gmap = {}
+            for s, pl in zip(gs, gp):
+                gmap.setdefault(s, set()).add(pl)
+            for s, pl in zip(ps, pp):
+                if pl in gmap.get(s, ()):
+                    n_correct_pair += 1
+        ap = n_correct_pair / n_pred if n_pred else 0.0
+        ar = n_correct_pair / n_gold if n_gold else 0.0
+        af1 = 2 * ap * ar / (ap + ar) if (ap + ar) else 0.0
+        result.update({"aspect_precision": round(ap, 4),
+                       "aspect_recall": round(ar, 4),
+                       "aspect_f1": round(af1, 4)})
+    else:
+        result["aspect_f1"] = round(f1, 4)
+    return result
 
 
 # ---------------------------------------------------------------------------
