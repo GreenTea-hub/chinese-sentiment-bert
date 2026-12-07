@@ -30,6 +30,21 @@ SemEval-2014 方面级情感分析（ABSA）的实验记录。训练按 run 分�
 
 驱动脚本：`scripts/run_absa_eval.py --folds 5 --device cuda`
 
+### 实测耗时（单卡 RTX 4070 Laptop 8GB）
+
+| 项 | 实测值 |
+| --- | --- |
+| 单 epoch（restaurant，2432 条训练句） | 45.5 s |
+| 单 epoch（laptop，2436 条） | 46.1 s |
+| 单 run（3 epoch + 验证） | 约 2 min 20 s |
+| 官方测试集评测（800 句，逐条解码） | 约 40 s |
+
+全套 16 个 run（2 域 × 5 折训练 + 10 次官方评测 + 4 组消融）预计 35 分钟量级，
+可一次跑完，无需分批。分批的意义在于出错重跑成本低，而非节省时间。
+
+已完成：`rest__fold1`（ATE 0.6379 / Aspect 0.4714）、
+`laptop__fold1`（0.3483 / 0.2488）；官方测试集 ATE-F1 分别 0.6777 / 0.3981。
+
 ### 消融实验
 
 | run_id | tag | 内容 | 状态 |
