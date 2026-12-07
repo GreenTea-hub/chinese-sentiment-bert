@@ -52,7 +52,11 @@
         "macro_f1": 0.8731661829023234,
         "n_test": 777
       },
-      "weibo": {}
+      "weibo": {
+        "accuracy": 0.9760856513908345,
+        "macro_f1": 0.9760851878439818,
+        "n_test": 19988
+      }
     }
   },
   "transfer": {
@@ -84,6 +88,7 @@
   },
   "figures": [
     "cm_bert_chnsenticorp.png",
+    "cm_bert_weibo.png",
     "cm_bilstm_chnsenticorp.png",
     "cm_bilstm_weibo.png",
     "cm_textcnn_chnsenticorp.png",

@@ -8,11 +8,10 @@
 | TF-IDF + SVM | 0.870 / 0.856 | 0.966 / 0.966 |
 | TextCNN | 0.785 / 0.712 | 0.981 / 0.981 |
 | BiLSTM | 0.794 / 0.741 | 0.978 / 0.978 |
-| BERT 微调 | 0.888 / 0.873 | 待跑 |
+| BERT 微调 | 0.888 / 0.873 | 0.976 / 0.976 |
 
 - ChnSentiCorp（酒店） 词典法判定覆盖率 6.95%（未命中的样本不计入指标，与其余方法口径不同）
 - weibo_senti_100k 词典法判定覆盖率 7.42%（未命中的样本不计入指标，与其余方法口径不同）
-- weibo_senti_100k 的 bert 尚未评测（缺权重或未跑 scripts/eval_matrix.py）
 
 ## 跨领域迁移（酒店 → 豆瓣）
 
@@ -24,6 +23,7 @@
 ## 图表索引（results/figures/）
 
 - `cm_bert_chnsenticorp.png`（混淆矩阵）
+- `cm_bert_weibo.png`（混淆矩阵）
 - `cm_bilstm_chnsenticorp.png`（混淆矩阵）
 - `cm_bilstm_weibo.png`（混淆矩阵）
 - `cm_textcnn_chnsenticorp.png`（混淆矩阵）
