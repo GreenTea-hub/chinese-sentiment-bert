@@ -83,7 +83,14 @@ def eval_test(model, items, label_to_idx, tokenizer, device):
     for i in range(0, ids.size(0), EVAL_BATCH_SIZE):
         logits = model(ids[i:i + EVAL_BATCH_SIZE], mask[i:i + EVAL_BATCH_SIZE])
         preds.extend(logits.argmax(dim=1).cpu().tolist())
-    y_true = [label_to_idx[it["label"]] for it in items]
+    # 标签以 label_id 为准：本项目的 label_to_idx 是 {0:0, 1:1}，键是整数，
+    # 直接用字符串 label 去索引会 KeyError
+    y_true = []
+    for it in items:
+        lid = it.get("label_id")
+        if lid is None:
+            lid = label_to_idx.get(it.get("label"))
+        y_true.append(int(lid))
     return evaluate_classification(y_true, preds, labels=[0, 1])
 
 
