@@ -56,6 +56,28 @@ EN_BERT = "bert-base-uncased"
 # 数据准备：把 JSONL（text + aspects）转成 token 级 BIO + span 情感标签
 # ---------------------------------------------------------------------------
 
+def char_span_to_token_span(start, end, offsets):
+    """按官方字符偏移把 aspect term 映射到 token 范围（end 含）。
+
+    优先于按字符串查找：同一个 term 在句中多次出现时，字符串查找只会命中第一次
+    出现的位置，而官方偏移给出的是标注者实际指的跨度。
+    """
+    ts = te = None
+    for i, (cs, ce) in enumerate(offsets):
+        if cs == 0 and ce == 0:   # 特殊 token
+            continue
+        if ts is None and cs <= start < ce:
+            ts = i
+        if cs < end <= ce:
+            te = i + 1
+            break
+    if ts is None:
+        return None
+    if te is None:
+        te = len([1 for o in offsets if o != (0, 0)])
+    return ts, te
+
+
 class AbsaSample:
     """一个句子的训练样本。"""
 
@@ -112,8 +134,13 @@ def prepare_absa_dataset(items, tokenizer, max_len):
         pols = []
         for asp in it["aspects"]:
             term, pol = asp["term"], asp["polarity"]
-            pol_id = POLARITY_TO_ID.get(pol, 2)
-            span = term_to_token_span(text, term, offsets)
+            # 极性缺失（如官方测试集 PhaseB）记为 -1：训练时被 ignore_index 跳过，
+            # 评测时不计入极性指标。不能默认成"中性"，否则等于伪造 gold 标签。
+            pol_id = -1 if pol is None else POLARITY_TO_ID.get(pol, 2)
+            if asp.get("start") is not None and asp.get("end") is not None:
+                span = char_span_to_token_span(asp["start"], asp["end"], offsets)
+            else:
+                span = term_to_token_span(text, term, offsets)
             if span is None:
                 continue
             ts, te = span
@@ -245,8 +272,14 @@ def eval_absa(model, dataset, device):
         sample = dataset.samples[len(pred_spans_all) - 1]
         gold_spans_all.append(sample.aspect_spans)
         gold_pols_all.append(sample.aspect_polarities)
-    return compute_aspect_metrics(pred_spans_all, gold_spans_all,
-                                  pred_pols_all, gold_pols_all)
+    has_polarity = any(p >= 0 for pols in gold_pols_all for p in pols)
+    metrics = compute_aspect_metrics(pred_spans_all, gold_spans_all,
+                                     pred_pols_all,
+                                     gold_pols_all if has_polarity else None)
+    # 标记 gold 是否含极性。官方测试集（PhaseB）不含极性，此时 aspect_f1
+    # 退化为 ate_f1，下游不得把它当极性指标使用。
+    metrics["has_polarity_gold"] = has_polarity
+    return metrics
 
 
 def compute_aspect_metrics(pred_spans, gold_spans, pred_pols=None,
@@ -304,6 +337,14 @@ def main():
     parser.add_argument("--tag", default=None,
                         help="实验标识（base / no_pol / freeze6 / lr1e-5 等），"
                              "用于区分同一 domain 下的多次运行产物")
+    parser.add_argument("--train-file", default=None,
+                        help="指定训练 JSONL；与 --test-file 同时给出时跳过内部 8:2 划分")
+    parser.add_argument("--test-file", default=None,
+                        help="指定评测 JSONL（如官方 PhaseB 测试集、交叉验证折）")
+    parser.add_argument("--eval-only", action="store_true",
+                        help="只加载 --ckpt 做评测，不训练")
+    parser.add_argument("--ckpt", default=None,
+                        help="--eval-only 使用的权重路径")
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -314,22 +355,57 @@ def main():
     base = os.path.join(DATA_DIR, "processed", "semeval2014")
     domain_tag = "rest" if args.domain == "restaurant" else "laptop"
     run_id = domain_tag if not args.tag else f"{domain_tag}__{args.tag}"
-    train_items = read_jsonl(os.path.join(base, f"semeval2014_{domain_tag}_train.jsonl"))
+    if args.train_file or args.test_file:
+        if not (args.train_file and args.test_file):
+            parser.error("--train-file 与 --test-file 需要同时给出")
+        train_items = read_jsonl(args.train_file)
+        test_items = read_jsonl(args.test_file)
+        print(f"train {len(train_items)} 句 <- {args.train_file}")
+        print(f"test  {len(test_items)} 句 <- {args.test_file}")
+    else:
+        train_items = read_jsonl(
+            os.path.join(base, f"semeval2014_{domain_tag}_train.jsonl"))
+        # 默认口径：训练集内 8:2 划分。官方 PhaseB 测试集不含极性标注，
+        # 保留该口径用于极性类指标；方面抽取可改用官方测试集（--test-file）。
+        rng = random.Random(SEED)
+        train_items = list(train_items)
+        rng.shuffle(train_items)
+        split = int(len(train_items) * 0.8)
+        train_items, test_items = train_items[:split], train_items[split:]
+        print(f"train {len(train_items)} 句 | test {len(test_items)} 句"
+              f"（训练集 8:2 划分）")
 
-    # 说明：ModelScope 的官方 Test_Data_phaseB.xml 缺少 polarity 标注（只有 term），
-    # 因此采用训练集内划分（8:2）进行训练与评测，保证评测有真实 gold 标注。
-    rng = random.Random(SEED)
-    train_items = list(train_items)
-    rng.shuffle(train_items)
-    split = int(len(train_items) * 0.8)
-    train_items, test_items = train_items[:split], train_items[split:]
-    print(f"train {len(train_items)} 句 | test {len(test_items)} 句"
-          f"（官方测试集缺极性标注，采用训练集 8:2 划分）")
+    test_samples = prepare_absa_dataset(test_items, tokenizer, MAX_SEQ_LEN)
+    val_ds = AbsaDataset(test_samples)
+
+    if args.eval_only:
+        if not args.ckpt:
+            parser.error("--eval-only 需要同时给出 --ckpt")
+        ckpt = torch.load(args.ckpt, map_location="cpu", weights_only=False)
+        model = BertAbsaJoint(pretrained_name=ckpt.get("pretrained", EN_BERT),
+                              num_polarities=4)
+        model.load_state_dict(ckpt["state_dict"])
+        model.to(device)
+        metrics = eval_absa(model, val_ds, device)
+        run_dir = os.path.join(OUTPUT_DIR, "absa", run_id)
+        os.makedirs(run_dir, exist_ok=True)
+        eval_path = os.path.join(run_dir, "eval.json")
+        with open(eval_path, "w", encoding="utf-8") as f:
+            json.dump({"run_id": run_id, "ckpt": args.ckpt,
+                       "test_file": args.test_file,
+                       "n_sentences": len(test_items), **metrics},
+                      f, ensure_ascii=False, indent=2)
+        msg = f"ATE-F1 {metrics['ate_f1']:.4f}"
+        if metrics.get("has_polarity_gold"):
+            msg += f" | Aspect-F1 {metrics['aspect_f1']:.4f}"
+        else:
+            msg += " | 测试集无极性金标注，不报 Aspect-F1"
+        print(msg)
+        print(f"评测结果: {eval_path}")
+        return
 
     train_samples = prepare_absa_dataset(train_items, tokenizer, MAX_SEQ_LEN)
-    test_samples = prepare_absa_dataset(test_items, tokenizer, MAX_SEQ_LEN)
     train_ds = AbsaDataset(train_samples)
-    val_ds = AbsaDataset(test_samples)
 
     model = BertAbsaJoint(pretrained_name=EN_BERT, num_polarities=4)
     history = train_absa(model, train_ds, val_ds, epochs=args.epochs,
@@ -352,6 +428,8 @@ def main():
             "seed": SEED,
             "train_size": len(train_items),
             "test_size": len(test_items),
+            "train_file": args.train_file,
+            "test_file": args.test_file,
         },
     }
 
