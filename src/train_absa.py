@@ -6,6 +6,11 @@
 用法：
     .venv\\Scripts\\python.exe src/train_absa.py --domain restaurant
     .venv\\Scripts\\python.exe src/train_absa.py --domain laptop --epochs 5
+    .venv\\Scripts\\python.exe src/train_absa.py --domain restaurant --tag base
+
+产物：
+    指定 --tag 时写入 outputs/absa/{domain}__{tag}/（ckpt.pt + history.json），
+    同一 domain 下的多组实验互不覆盖；不带 --tag 时沿用 outputs/absa_joint_{domain}.pt。
 
 评测输出（对应开题报告 4.3）：
     - ATE-F1：方面抽取的 P/R/F1（token span 完全匹配）
@@ -14,9 +19,11 @@
 """
 
 import argparse
+import json
 import os
 import random
 import sys
+import time
 
 import torch
 import torch.nn as nn
@@ -169,6 +176,7 @@ def train_absa(model, train_ds, val_ds, epochs, lr, device, batch_size):
 
     history = []
     for epoch in range(1, epochs + 1):
+        t_epoch = time.time()
         model.train()
         tot_e, tot_p, n = 0.0, 0.0, 0
         for batch in loader:
@@ -191,12 +199,14 @@ def train_absa(model, train_ds, val_ds, epochs, lr, device, batch_size):
             tot_p += l2.item()
             n += 1
         val_metrics = eval_absa(model, val_ds, device)
+        epoch_sec = round(time.time() - t_epoch, 1)
         history.append({"epoch": epoch, "extract_loss": round(tot_e / n, 4),
                         "polarity_loss": round(tot_p / n, 4),
-                        **val_metrics})
+                        "epoch_sec": epoch_sec, **val_metrics})
         print(f"epoch {epoch}/{epochs} | E-loss {tot_e/n:.4f} P-loss {tot_p/n:.4f}"
               f" | val ATE-F1 {val_metrics['ate_f1']:.4f}"
-              f" | val Aspect-F1 {val_metrics['aspect_f1']:.4f}")
+              f" | val Aspect-F1 {val_metrics['aspect_f1']:.4f}"
+              f" | {epoch_sec:.1f}s")
     return history
 
 
@@ -291,6 +301,9 @@ def main():
     parser.add_argument("--batch-size", type=int, default=TRAIN_BATCH_SIZE)
     parser.add_argument("--lr", type=float, default=LEARNING_RATE)
     parser.add_argument("--device", default=None)
+    parser.add_argument("--tag", default=None,
+                        help="实验标识（base / no_pol / freeze6 / lr1e-5 等），"
+                             "用于区分同一 domain 下的多次运行产物")
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -300,6 +313,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(EN_BERT)
     base = os.path.join(DATA_DIR, "processed", "semeval2014")
     domain_tag = "rest" if args.domain == "restaurant" else "laptop"
+    run_id = domain_tag if not args.tag else f"{domain_tag}__{args.tag}"
     train_items = read_jsonl(os.path.join(base, f"semeval2014_{domain_tag}_train.jsonl"))
 
     # 说明：ModelScope 的官方 Test_Data_phaseB.xml 缺少 polarity 标注（只有 term），
@@ -322,13 +336,42 @@ def main():
                          lr=args.lr, device=device,
                          batch_size=args.batch_size)
 
-    ckpt_path = os.path.join(OUTPUT_DIR, f"absa_joint_{args.domain}.pt")
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    torch.save({"state_dict": model.state_dict(),
-                "pretrained": EN_BERT,
-                "domain": args.domain,
-                "history": history}, ckpt_path)
-    print(f"已保存: {ckpt_path}")
+    payload = {
+        "state_dict": model.state_dict(),
+        "pretrained": EN_BERT,
+        "domain": args.domain,
+        "tag": args.tag,
+        "run_id": run_id,
+        "history": history,
+        "config": {
+            "epochs": args.epochs,
+            "lr": args.lr,
+            "batch_size": args.batch_size,
+            "device": str(device),
+            "max_seq_len": MAX_SEQ_LEN,
+            "seed": SEED,
+            "train_size": len(train_items),
+            "test_size": len(test_items),
+        },
+    }
+
+    if args.tag:
+        # 分次运行：每个 run 独立目录，避免同名权重被后一次实验覆盖
+        run_dir = os.path.join(OUTPUT_DIR, "absa", run_id)
+        os.makedirs(run_dir, exist_ok=True)
+        ckpt_path = os.path.join(run_dir, "ckpt.pt")
+        torch.save(payload, ckpt_path)
+        hist_path = os.path.join(run_dir, "history.json")
+        with open(hist_path, "w", encoding="utf-8") as f:
+            json.dump({k: v for k, v in payload.items() if k != "state_dict"},
+                      f, ensure_ascii=False, indent=2)
+        print(f"已保存: {ckpt_path}")
+        print(f"训练记录: {hist_path}")
+    else:
+        os.makedirs(OUTPUT_DIR, exist_ok=True)
+        ckpt_path = os.path.join(OUTPUT_DIR, f"absa_joint_{args.domain}.pt")
+        torch.save(payload, ckpt_path)
+        print(f"已保存: {ckpt_path}")
 
 
 if __name__ == "__main__":
