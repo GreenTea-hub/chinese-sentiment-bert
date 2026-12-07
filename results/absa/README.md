@@ -17,17 +17,38 @@ SemEval-2014 方面级情感分析（ABSA）的实验记录。训练按 run 分�
 
 ## run 清单
 
-| run_id | domain | tag | 内容 | 状态 |
-| --- | --- | --- | --- | --- |
-| `rest__base` | restaurant | base | R1 主实验（训练集 8:2 划分） | 待跑 |
-| `laptop__base` | laptop | base | R2 主实验 | 待跑 |
-| `rest__no_pol` | restaurant | no_pol | R3 消融：不加入极性监督 | 待跑 |
-| `rest__freeze6` | restaurant | freeze6 | R4 消融：冻结 BERT 前 6 层 | 待跑 |
-| `rest__lr1e-5` | restaurant | lr1e-5 | R5 消融：学习率 1e-5 | 待跑 |
-| `laptop__no_pol` | laptop | no_pol | R6 Laptop 复验一组消融 | 待跑 |
+### 主实验：5 折交叉验证 + 官方测试集评测
 
-> 官方 Test_Data_phaseB.xml 缺少极性标注，当前主实验沿用训练集 8:2 划分；
-> 完整标注版本接入后（`src/data/semeval.py`），R1/R2 会按官方 test 重新登记为新 run。
+每折训练一次，产出两个结果：该折验证集上的极性指标（Aspect-F1）、以及该折权重
+在官方测试集上的方面抽取指标（ATE-F1）。官方测试集不参与训练与选轮，无泄漏。
+
+| run_id | 训练数据 | 评测集 | 用途 | 状态 |
+| --- | --- | --- | --- | --- |
+| `rest__fold{k}` | `restaurant_fold{k}_train` | `restaurant_fold{k}_test` | Aspect-F1（k=1..5） | 待跑 |
+| `rest__fold{k}_official` | 复用上述权重 | `restaurant_officialtest` | 官方 ATE-F1 | 待跑 |
+| `laptop__fold{k}` / `_official` | 同上 | 同上 | 同上 | 待跑 |
+
+驱动脚本：`scripts/run_absa_eval.py --folds 5 --device cuda`
+
+### 消融实验
+
+| run_id | tag | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `rest__no_pol` | no_pol | 去掉极性监督，仅训练方面抽取 | 待跑 |
+| `rest__freeze6` | freeze6 | 冻结 BERT 前 6 层 | 待跑 |
+| `rest__lr1e-5` | lr1e-5 | 学习率降到 1e-5 | 待跑 |
+| `laptop__no_pol` | no_pol | Laptop 复验一组消融 | 待跑 |
+
+## 评测口径（重要）
+
+| 指标 | 口径 | 依据 |
+| --- | --- | --- |
+| ATE-F1 | 官方 PhaseB 测试集（800 句，restaurant 1134 / laptop 654 个方面） | 官方发布了方面词与字符偏移 |
+| Aspect-level F1 | 训练集 5 折交叉验证，均值 ± 标准差 | 官方未发布测试集极性金标注 |
+
+官方带极性的 Gold 测试标注受 META-SHARE 学术非商业许可限制、禁止再分发，公开
+数据包与镜像均不含该文件。故 Aspect-level F1 不能报在官方测试集上，两列口径
+不同，不与文献数值直接横比。
 
 ## 台账字段
 
