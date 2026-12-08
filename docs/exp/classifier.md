@@ -102,3 +102,30 @@ export HF_HOME="$PWD/.hf_cache" HF_HUB_OFFLINE=1
 
 单卡实测：消融每组约 4 分钟（3 epoch / 388 步每 epoch），四组约 13 分钟；
 测试集评测 weibo 侧（19,988 条）GPU 约 1 分钟。
+
+## 七、中文预训练模型对比（开题 6.3 / 进展「后续实验」）
+
+HF 官方站不可达，模型经 hf-mirror 直链下载到 `.hf_cache/manual/hfl/chinese-roberta-wwm-ext`
+（393 MB，207 个张量），全程离线加载。相同超参（lr 2e-5 / batch 16 / 3 epoch /
+max_len 128）在 ChnSentiCorp 上微调并评测：
+
+| 模型 | Accuracy | Macro-F1 |
+| --- | --- | --- |
+| bert-base-chinese | 0.8880 | 0.8732 |
+| chinese-roberta-wwm-ext | 0.8829 | 0.8681 |
+| 差值 | −0.0051 | −0.0051 |
+
+**结论：RoBERTa-wwm-ext 在该任务上并未超过 BERT**，两者差距很小（0.5 点）。
+考虑到酒店评论任务本身简单、训练仅 3 轮，更大规模预训练的优势没有体现；
+这一结果支持开题报告"选型结论"中选择 BERT 作为主模型的决定。
+
+复现：
+```bash
+# 模型下载（hf-mirror 直链，绕开受限的 API）
+for f in config.json vocab.txt tokenizer_config.json pytorch_model.bin; do
+  curl -L -o .hf_cache/manual/hfl/chinese-roberta-wwm-ext/$f \
+    https://hf-mirror.com/hfl/chinese-roberta-wwm-ext/resolve/main/$f
+done
+.venv/Scripts/python.exe scripts/compare_pretrained.py \
+  --model-dir .hf_cache/manual/hfl/chinese-roberta-wwm-ext --device cuda
+```

@@ -1,0 +1,22 @@
+{
+  "dataset": "chnsenticorp",
+  "device": "cuda",
+  "epochs": 3,
+  "models": [
+    {
+      "name": "bert-base-chinese",
+      "accuracy": 0.888030888030888,
+      "macro_f1": 0.8731661829023234,
+      "source": "https://huggingface.co/bert-base-chinese"
+    },
+    {
+      "name": "chinese-roberta-wwm-ext",
+      "accuracy": 0.8828828828828829,
+      "macro_f1": 0.868115696035842,
+      "source": ".hf_cache/manual/hfl/chinese-roberta-wwm-ext"
+    }
+  ],
+  "delta_accuracy": -0.0051,
+  "delta_macro_f1": -0.0051,
+  "note": "相同超参（lr 2e-5 / batch 16 / 3 epoch / max_len 128），同一测试集"
+}

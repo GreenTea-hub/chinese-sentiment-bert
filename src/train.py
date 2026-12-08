@@ -172,6 +172,10 @@ def main():
     parser.add_argument("--lr", type=float, default=LEARNING_RATE)
     parser.add_argument("--device", default=None,
                         help="cpu / cuda，默认自动选择")
+    parser.add_argument("--pretrained", default=PRETRAINED_MODEL_NAME,
+                        help="预训练模型名或本地路径（用于 BERT 系列对比实验）")
+    parser.add_argument("--out-name", default=None,
+                        help="自定义权重文件名（不含 .pt），避免覆盖基线权重")
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -183,7 +187,7 @@ def main():
 
     if args.model == "bert":
         from models.bert_sentiment import BertSentiment, get_bert_tokenizer
-        tokenizer = get_bert_tokenizer(PRETRAINED_MODEL_NAME)
+        tokenizer = get_bert_tokenizer(args.pretrained)
 
         def encode(items):
             enc = tokenizer([it["text"] for it in items],
@@ -193,7 +197,7 @@ def main():
 
         train_ds = make_ds(train, encode(train), label_to_idx)
         val_ds = make_ds(val, encode(val), label_to_idx)
-        model = BertSentiment(pretrained_name=PRETRAINED_MODEL_NAME,
+        model = BertSentiment(pretrained_name=args.pretrained,
                               num_labels=num_labels, dropout=DROPOUT)
     else:
         all_texts = [it["text"] for it in train + val]
@@ -215,7 +219,8 @@ def main():
         eval_batch_size=EVAL_BATCH_SIZE)
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    ckpt_path = os.path.join(OUTPUT_DIR, f"{args.model}_{args.dataset}.pt")
+    name = args.out_name or f"{args.model}_{args.dataset}"
+    ckpt_path = os.path.join(OUTPUT_DIR, f"{name}.pt")
     torch.save({"state_dict": best_state,
                 "model": args.model,
                 "dataset": args.dataset,
@@ -223,7 +228,7 @@ def main():
                 "vocab": vocab,
                 "label_to_idx": label_to_idx,
                 "max_len": MAX_SEQ_LEN,
-                "pretrained": PRETRAINED_MODEL_NAME if args.model == "bert" else None,
+                "pretrained": args.pretrained if args.model == "bert" else None,
                 "history": history,
                 "best_acc": best_acc}, ckpt_path)
     print(f"最优 val_acc: {best_acc:.4f} | 已保存: {ckpt_path}")
