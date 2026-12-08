@@ -1,0 +1,112 @@
+{
+  "restaurant": {
+    "folds": [
+      {
+        "domain": "restaurant",
+        "fold": 1,
+        "run_id": "rest__fold1",
+        "span_hits": 613,
+        "judged": 613,
+        "correct": 453,
+        "polarity_accuracy": 0.739
+      },
+      {
+        "domain": "restaurant",
+        "fold": 2,
+        "run_id": "rest__fold2",
+        "span_hits": 544,
+        "judged": 544,
+        "correct": 392,
+        "polarity_accuracy": 0.7206
+      },
+      {
+        "domain": "restaurant",
+        "fold": 3,
+        "run_id": "rest__fold3",
+        "span_hits": 556,
+        "judged": 556,
+        "correct": 440,
+        "polarity_accuracy": 0.7914
+      },
+      {
+        "domain": "restaurant",
+        "fold": 4,
+        "run_id": "rest__fold4",
+        "span_hits": 624,
+        "judged": 624,
+        "correct": 473,
+        "polarity_accuracy": 0.758
+      },
+      {
+        "domain": "restaurant",
+        "fold": 5,
+        "run_id": "rest__fold5",
+        "span_hits": 572,
+        "judged": 572,
+        "correct": 446,
+        "polarity_accuracy": 0.7797
+      }
+    ],
+    "polarity_accuracy": {
+      "mean": 0.75774,
+      "std": 0.028921756516504995,
+      "n": 5
+    },
+    "note": "分母为 span 完全命中的方面词，与 Aspect-level F1 口径一致"
+  },
+  "laptop": {
+    "folds": [
+      {
+        "domain": "laptop",
+        "fold": 1,
+        "run_id": "laptop__fold1",
+        "span_hits": 294,
+        "judged": 294,
+        "correct": 210,
+        "polarity_accuracy": 0.7143
+      },
+      {
+        "domain": "laptop",
+        "fold": 2,
+        "run_id": "laptop__fold2",
+        "span_hits": 271,
+        "judged": 271,
+        "correct": 197,
+        "polarity_accuracy": 0.7269
+      },
+      {
+        "domain": "laptop",
+        "fold": 3,
+        "run_id": "laptop__fold3",
+        "span_hits": 300,
+        "judged": 300,
+        "correct": 206,
+        "polarity_accuracy": 0.6867
+      },
+      {
+        "domain": "laptop",
+        "fold": 4,
+        "run_id": "laptop__fold4",
+        "span_hits": 273,
+        "judged": 273,
+        "correct": 208,
+        "polarity_accuracy": 0.7619
+      },
+      {
+        "domain": "laptop",
+        "fold": 5,
+        "run_id": "laptop__fold5",
+        "span_hits": 252,
+        "judged": 252,
+        "correct": 203,
+        "polarity_accuracy": 0.8056
+      }
+    ],
+    "polarity_accuracy": {
+      "mean": 0.73908,
+      "std": 0.045966640077343045,
+      "n": 5
+    },
+    "note": "分母为 span 完全命中的方面词，与 Aspect-level F1 口径一致"
+  }
+}
