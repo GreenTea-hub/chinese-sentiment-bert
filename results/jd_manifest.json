@@ -1,0 +1,42 @@
+{
+  "source": "https://modelscope.cn/datasets/DAMO_NLP/jd",
+  "license": "Apache-2.0",
+  "files": {
+    "train.csv": {
+      "sha256": "2ce877661d070433a63d4b231af0645adba715e102bcc2ab2c7df16dff79c933",
+      "n_output": 45009,
+      "output": "data/processed/jd/train.jsonl",
+      "stats": {
+        "name": "jd_train.jsonl",
+        "total": 45009,
+        "label_distribution": {
+          "negative": 22588,
+          "positive": 22421
+        },
+        "text_len": {
+          "min": 2,
+          "max": 4000,
+          "avg": 39.14
+        }
+      }
+    },
+    "dev.csv": {
+      "sha256": "7b90014a495a71418565156981e0bef3eafac3dabd8a3751b67ce583e5150af8",
+      "n_output": 4988,
+      "output": "data/processed/jd/test.jsonl",
+      "stats": {
+        "name": "jd_test.jsonl",
+        "total": 4988,
+        "label_distribution": {
+          "negative": 2547,
+          "positive": 2441
+        },
+        "text_len": {
+          "min": 2,
+          "max": 1952,
+          "avg": 38.9
+        }
+      }
+    }
+  }
+}

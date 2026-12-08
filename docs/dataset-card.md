@@ -30,6 +30,7 @@
 | 数据集 | negative | positive | neutral |
 | --- | --- | --- | --- |
 | ChnSentiCorp（训练） | 1,952（31.4%） | 4,260（68.6%） | — |
+| 京东商品评论（训练） | 22,588（50.2%） | 22,421（49.8%） | — |
 | weibo（训练） | 40,061（50.1%） | 39,939（49.9%） | — |
 | 豆瓣 | 10（8.4%） | 103（86.6%） | 6（5.0%） |
 
@@ -84,3 +85,14 @@ GitHub 镜像）均不存在该文件。
 - ChnSentiCorp：谭松波中文情感挖掘酒店评论语料库
 - weibo_senti_100k：中文微博情感二分类数据集
 - SemEval-2014 Task 4：Pontiki M, et al. SemEval-2014 Task 4: Aspect Based Sentiment Analysis
+
+
+## 七、京东商品评论（补充数据集）
+
+来源 `https://modelscope.cn/datasets/DAMO_NLP/jd`，Apache-2.0，字段 `sentence,label,dataset`，
+label 0=负面 / 1=正面。原始 CSV 中 357 行（train）与 44 行（dev）格式损坏，已丢弃。
+
+`scripts/prepare_jd.py` 统一清洗为 JSONL，产出 `data/processed/jd/{train,test}.jsonl`，
+并把 SHA256、条数、标签分布写入 `results/jd_manifest.json`。
+
+用途：作为第三个跨领域评测目标（电商评论），与豆瓣一起衡量模型的领域泛化能力。
