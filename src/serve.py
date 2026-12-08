@@ -128,11 +128,18 @@ class SentimentService:
         results = []
         for i, text in enumerate(texts):
             label_id = int(probs[i].argmax().item())
+            # 开题报告 4.2 要求输出"情感极性标签及概率分布"，此前只返回了
+            # argmax 标签与单个置信度，这里补齐各类别概率
+            dist = {
+                COMPARE_CN.get(j, f"label_{j}"): round(float(probs[i][j].item()), 4)
+                for j in range(probs.size(1))
+            }
             results.append({
                 "text": text,
                 "label": COMPARE_CN.get(label_id, f"label_{label_id}"),
                 "label_id": label_id,
                 "confidence": round(float(probs[i].max().item()), 4),
+                "probabilities": dist,
                 "aspects": [],
             })
 

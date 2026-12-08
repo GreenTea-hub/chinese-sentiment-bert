@@ -161,6 +161,16 @@ button.ghost:hover { background: #eef3fd; }
 
 .hint { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
 
+.warn {
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #8a5a00;
+  background: #fff6e0;
+  border-left: 3px solid #e0a800;
+  border-radius: 4px;
+}
+
 .foot {
   margin-top: 28px;
   color: var(--muted);
