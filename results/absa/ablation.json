@@ -1,0 +1,132 @@
+[
+  {
+    "group": "restaurant 基线（5 折）",
+    "runs": [
+      "rest__fold1",
+      "rest__fold2",
+      "rest__fold3",
+      "rest__fold4",
+      "rest__fold5"
+    ],
+    "ate_f1": {
+      "mean": 0.6115,
+      "std": 0.0184,
+      "n": 5
+    },
+    "aspect_f1": {
+      "mean": 0.4633,
+      "std": 0.0215,
+      "n": 5
+    },
+    "epochs": [
+      3
+    ]
+  },
+  {
+    "group": "restaurant 无极性监督（5 折）",
+    "runs": [
+      "rest__no_pol",
+      "rest__no_pol_fold2",
+      "rest__no_pol_fold3",
+      "rest__no_pol_fold4",
+      "rest__no_pol_fold5"
+    ],
+    "ate_f1": {
+      "mean": 0.7153,
+      "std": 0.0277,
+      "n": 5
+    },
+    "aspect_f1": {
+      "mean": 0.3682,
+      "std": 0.058,
+      "n": 5
+    },
+    "epochs": [
+      3
+    ]
+  },
+  {
+    "group": "restaurant 冻结前 6 层",
+    "runs": [
+      "rest__freeze6"
+    ],
+    "ate_f1": {
+      "mean": 0.5841,
+      "std": 0.0,
+      "n": 1
+    },
+    "aspect_f1": {
+      "mean": 0.4285,
+      "std": 0.0,
+      "n": 1
+    },
+    "epochs": [
+      3
+    ]
+  },
+  {
+    "group": "restaurant lr=1e-5",
+    "runs": [
+      "rest__lr1e-5"
+    ],
+    "ate_f1": {
+      "mean": 0.5103,
+      "std": 0.0,
+      "n": 1
+    },
+    "aspect_f1": {
+      "mean": 0.3746,
+      "std": 0.0,
+      "n": 1
+    },
+    "epochs": [
+      3
+    ]
+  },
+  {
+    "group": "laptop 基线（5 折）",
+    "runs": [
+      "laptop__fold1",
+      "laptop__fold2",
+      "laptop__fold3",
+      "laptop__fold4",
+      "laptop__fold5"
+    ],
+    "ate_f1": {
+      "mean": 0.373,
+      "std": 0.0231,
+      "n": 5
+    },
+    "aspect_f1": {
+      "mean": 0.2753,
+      "std": 0.0186,
+      "n": 5
+    },
+    "epochs": [
+      3
+    ]
+  },
+  {
+    "group": "laptop 无极性监督（5 折）",
+    "runs": [
+      "laptop__no_pol",
+      "laptop__no_pol_fold2",
+      "laptop__no_pol_fold3",
+      "laptop__no_pol_fold4",
+      "laptop__no_pol_fold5"
+    ],
+    "ate_f1": {
+      "mean": 0.6381,
+      "std": 0.0289,
+      "n": 5
+    },
+    "aspect_f1": {
+      "mean": 0.2429,
+      "std": 0.0145,
+      "n": 5
+    },
+    "epochs": [
+      3
+    ]
+  }
+]
