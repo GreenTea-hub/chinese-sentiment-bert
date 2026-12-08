@@ -191,7 +191,8 @@ class AbsaDataset(Dataset):
 # 训练
 # ---------------------------------------------------------------------------
 
-def train_absa(model, train_ds, val_ds, epochs, lr, device, batch_size):
+def train_absa(model, train_ds, val_ds, epochs, lr, device, batch_size,
+               use_polarity=True):
     model.to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
     # B/I/O 类别加权：B/I 极少（序列标注类别不平衡），加重其损失贡献
@@ -215,7 +216,7 @@ def train_absa(model, train_ds, val_ds, epochs, lr, device, batch_size):
             optimizer.zero_grad()
             ex_logits, pol_logits = model(ids, mask, aspect_spans=spans)
             l1 = extract_loss(ex_logits.view(-1, 3), bio.view(-1))
-            if pol_logits is not None:
+            if pol_logits is not None and use_polarity:
                 l2 = polarity_loss(pol_logits, pols[pols >= 0])
             else:
                 l2 = torch.tensor(0.0, device=device)
@@ -345,6 +346,10 @@ def main():
                         help="只加载 --ckpt 做评测，不训练")
     parser.add_argument("--ckpt", default=None,
                         help="--eval-only 使用的权重路径")
+    parser.add_argument("--no-polarity", action="store_true",
+                        help="消融：训练时不使用极性监督，只学方面抽取")
+    parser.add_argument("--freeze-layers", type=int, default=0,
+                        help="消融：冻结编码器前 N 层")
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -408,9 +413,15 @@ def main():
     train_ds = AbsaDataset(train_samples)
 
     model = BertAbsaJoint(pretrained_name=EN_BERT, num_polarities=4)
+    if args.freeze_layers:
+        for p in model.backbone.encoder.layer[:args.freeze_layers].parameters():
+            p.requires_grad = False
+        print(f"已冻结编码器前 {args.freeze_layers} 层")
+
     history = train_absa(model, train_ds, val_ds, epochs=args.epochs,
                          lr=args.lr, device=device,
-                         batch_size=args.batch_size)
+                         batch_size=args.batch_size,
+                         use_polarity=not args.no_polarity)
 
     payload = {
         "state_dict": model.state_dict(),
@@ -430,6 +441,8 @@ def main():
             "test_size": len(test_items),
             "train_file": args.train_file,
             "test_file": args.test_file,
+            "use_polarity": not args.no_polarity,
+            "freeze_layers": args.freeze_layers,
         },
     }
 
