@@ -1,0 +1,62 @@
+{
+  "dataset": "chnsenticorp",
+  "device": "cuda",
+  "n_test": 777,
+  "note": "固定 seed=42，其余超参与基线一致；按 Accuracy 降序",
+  "results": [
+    {
+      "tag": "base_lr2e-5_b16_e3",
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 3,
+      "ckpt": "bert_chnsenticorp",
+      "accuracy": 0.888,
+      "macro_f1": 0.8732
+    },
+    {
+      "tag": "lr2e-5_b16_e2",
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 2,
+      "ckpt": "bert_hp_lr2e-5_b16_e2",
+      "accuracy": 0.888,
+      "macro_f1": 0.8732
+    },
+    {
+      "tag": "lr2e-5_b16_e5",
+      "lr": 2e-05,
+      "batch_size": 16,
+      "epochs": 5,
+      "ckpt": "bert_hp_lr2e-5_b16_e5",
+      "accuracy": 0.888,
+      "macro_f1": 0.8732
+    },
+    {
+      "tag": "lr3e-5_b16_e3",
+      "lr": 3e-05,
+      "batch_size": 16,
+      "epochs": 3,
+      "ckpt": "bert_hp_lr3e-5_b16_e3",
+      "accuracy": 0.8867,
+      "macro_f1": 0.8728
+    },
+    {
+      "tag": "lr1e-5_b16_e3",
+      "lr": 1e-05,
+      "batch_size": 16,
+      "epochs": 3,
+      "ckpt": "bert_hp_lr1e-5_b16_e3",
+      "accuracy": 0.8829,
+      "macro_f1": 0.8679
+    },
+    {
+      "tag": "lr2e-5_b32_e3",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "epochs": 3,
+      "ckpt": "bert_hp_lr2e-5_b32_e3",
+      "accuracy": 0.8829,
+      "macro_f1": 0.8686
+    }
+  ]
+}
