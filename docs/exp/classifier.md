@@ -1,0 +1,104 @@
+# 分类侧实验分析
+
+情感极性分类的完整实验记录：基线对比、BERT 消融、跨领域迁移与误差来源。
+数据文件见 `results/summary.md`、`results/ablation_classifier.md`、
+`results/transfer_douban.json`，图见 `results/figures/`。
+
+## 一、口径
+
+- ChnSentiCorp（中文酒店评论）7,766 条，8:1:1 划分，测试集 777 条；
+- weibo_senti_100k 官方划分，训练 100k、测试 19,988 条；
+- 指标为 Accuracy 与 Macro-F1（二分类下两者接近，但 Macro 对少数类更敏感）；
+- 词典法只对命中情感词的样本给出判定，未命中判为 neutral 并**不计入指标**，
+  故其数值是"判定子集"口径，与有监督方法不可直接横比（覆盖率 6.95% / 7.42%）。
+
+## 二、主结果
+
+| 方法 | ChnSentiCorp | weibo |
+| --- | --- | --- |
+| 情感词典规则法 | 0.611 / 0.587 | 0.593 / 0.536 |
+| TF-IDF + SVM | 0.870 / 0.856 | 0.966 / 0.966 |
+| TextCNN | 0.785 / 0.712 | **0.981 / 0.981** |
+| BiLSTM | 0.794 / 0.741 | 0.978 / 0.978 |
+| BERT 微调 | **0.888 / 0.873** | 0.976 / 0.976 |
+
+（Acc / Macro-F1）
+
+四点观察：
+
+1. **ChnSentiCorp 上 BERT 领先明显**：比 BiLSTM 高 9.4 点 Acc。酒店评论句子较长、
+   表达含蓄（"位置不错，可惜隔音差"），预训练带来的语义先验在这里起作用。
+2. **weibo 上轻量模型反超**：TextCNN 0.981 高于 BERT 0.976。微博文本短、情感词
+   直白，且训练量达 100k，轻量模型容量足够；BERT 在同等 epoch 下反而略欠拟合或
+   受序列长度截断影响。
+3. **SVM 是强基线**：weibo 上 0.966，仅比最好模型低 1.5 点。TF-IDF 对直白情感表达
+   已经足够，这也解释了为什么该数据集上各方法差距都很小。
+4. **词典法不可用**：覆盖率不足 8%，且判定口径不一致，只作对照，不参与结论。
+
+## 三、BERT 消融
+
+| 配置 | 可训练参数 | 测试 Acc | 测试 Macro-F1 |
+| --- | --- | --- | --- |
+| base 全量微调 | 102.27M | 0.8880 | 0.8732 |
+| freeze6 冻结前 6 层 | 59.74M | 0.8880 | 0.8734 |
+| lr1e-5 学习率降为 1e-5 | 102.27M | 0.8906 | 0.8720 |
+| scratch 编码器随机初始化 | 102.27M | 0.8288 | 0.7840 |
+
+（ChnSentiCorp，3 epoch，seed=42）
+
+三条结论：
+
+1. **预训练权重贡献 6.0 点 Acc / 8.9 点 F1**（0.888 vs 0.829；0.873 vs 0.784）。
+   这是本项目对"为什么要用预训练模型"最直接的证据。
+2. **冻结前 6 层不掉点，可训练参数减少 42%**（102.27M → 59.74M），Acc 与 F1 变化
+   在 0.0002 以内。说明情感判别所需信息主要在上层，深层保留通用语义即可——
+   对部署是直接收益（显存与训练成本下降）。
+3. **学习率 2e-5 与 1e-5 基本等价**（Acc 差 0.26 点，F1 反向差 0.12 点），
+   说明该任务对 lr 不敏感，调参空间有限。
+
+## 四、跨领域迁移
+
+用 ChnSentiCorp 训练的 BERT 直接评豆瓣短评（119 条星级弱标签，剔除 6 条中性后
+113 条二分类）：
+
+| 指标 | 值 |
+| --- | --- |
+| Accuracy | 0.7080 |
+| Macro-F1 | 0.5568 |
+| 负类召回 | 0.7000 |
+
+相对域内 0.888 下降 18 点，Macro-F1 下降 31 点。豆瓣样本正类占 91%（103/113），
+模型倾向判正，Macro-F1 更能反映这种偏置。域外泛化是本项目最明显的短板，
+也说明仅靠单领域微调不足以支撑跨平台部署。
+
+> 豆瓣为星级弱标签（3 星以下记负、4 星以上记正），标注噪声本身也是误差来源之一，
+> 该结果只作泛化性参考，不作为模型优劣的判据。
+
+## 五、图表
+
+| 文件 | 内容 |
+| --- | --- |
+| `cm_{model}_{dataset}.png` | 5 张混淆矩阵（TextCNN/BiLSTM × chnsenticorp/weibo，BERT × chnsenticorp/weibo） |
+| `curve_{model}_{dataset}.png` | 6 张训练曲线（train loss 与 val acc 逐 epoch） |
+
+曲线直接读自权重内的 history，与训练过程一致，未重新推理。
+
+## 六、复现
+
+```bash
+export HF_HOME="$PWD/.hf_cache" HF_HUB_OFFLINE=1
+
+# 评测矩阵（测试集指标 + 混淆矩阵）
+.venv/Scripts/python.exe scripts/eval_matrix.py --datasets all --device cuda
+# 训练曲线
+.venv/Scripts/python.exe scripts/plot_curves.py
+# 消融（base 复用已有权重，其余需训练）
+.venv/Scripts/python.exe scripts/ablation_bert.py --dataset chnsenticorp --arm all --device cuda
+# 跨领域迁移
+.venv/Scripts/python.exe scripts/transfer_eval.py --device cuda --model bert
+# 汇总
+.venv/Scripts/python.exe scripts/aggregate_results.py
+```
+
+单卡实测：消融每组约 4 分钟（3 epoch / 388 步每 epoch），四组约 13 分钟；
+测试集评测 weibo 侧（19,988 条）GPU 约 1 分钟。

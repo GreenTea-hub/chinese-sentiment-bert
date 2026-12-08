@@ -1,0 +1,103 @@
+{
+  "table": {
+    "lexicon": {
+      "chnsenticorp": {
+        "accuracy": 0.6111111111111112,
+        "macro_f1": 0.5871860211139425,
+        "coverage": 0.0695
+      },
+      "weibo": {
+        "accuracy": 0.5927174645987863,
+        "macro_f1": 0.5363706004140787,
+        "coverage": 0.0742
+      }
+    },
+    "svm": {
+      "chnsenticorp": {
+        "accuracy": 0.87001287001287,
+        "macro_f1": 0.8555318079648315
+      },
+      "weibo": {
+        "accuracy": 0.9662797678607165,
+        "macro_f1": 0.9662781604356032
+      }
+    },
+    "textcnn": {
+      "chnsenticorp": {
+        "accuracy": 0.7850707850707851,
+        "macro_f1": 0.7116883116883117,
+        "n_test": 777
+      },
+      "weibo": {
+        "accuracy": 0.9806884130478287,
+        "macro_f1": 0.9806881189613201,
+        "n_test": 19988
+      }
+    },
+    "bilstm": {
+      "chnsenticorp": {
+        "accuracy": 0.7940797940797941,
+        "macro_f1": 0.7412845869543503,
+        "n_test": 777
+      },
+      "weibo": {
+        "accuracy": 0.9780868521112668,
+        "macro_f1": 0.9780860357132719,
+        "n_test": 19988
+      }
+    },
+    "bert": {
+      "chnsenticorp": {
+        "accuracy": 0.888030888030888,
+        "macro_f1": 0.8731661829023234,
+        "n_test": 777
+      },
+      "weibo": {
+        "accuracy": 0.9760856513908345,
+        "macro_f1": 0.9760851878439818,
+        "n_test": 19988
+      }
+    }
+  },
+  "transfer": {
+    "source_dataset": "chnsenticorp",
+    "target_dataset": "douban",
+    "model": "bert",
+    "device": "cpu",
+    "n_total": 119,
+    "n_binary": 113,
+    "n_neutral_excluded": 6,
+    "metrics": {
+      "accuracy": 0.7079646017699115,
+      "macro_precision": 0.5748577524893315,
+      "macro_recall": 0.7043689320388349,
+      "macro_f1": 0.5567573992630452
+    },
+    "negative_recall": 0.7,
+    "confusion_matrix": [
+      [
+        7,
+        3
+      ],
+      [
+        30,
+        73
+      ]
+    ],
+    "label_note": "豆瓣为星级弱标签；中性样本因源模型二分类被剔除"
+  },
+  "figures": [
+    "cm_bert_chnsenticorp.png",
+    "cm_bert_weibo.png",
+    "cm_bilstm_chnsenticorp.png",
+    "cm_bilstm_weibo.png",
+    "cm_textcnn_chnsenticorp.png",
+    "cm_textcnn_weibo.png",
+    "curve_bert_chnsenticorp.png",
+    "curve_bert_weibo.png",
+    "curve_bilstm_chnsenticorp.png",
+    "curve_bilstm_weibo.png",
+    "curve_textcnn_chnsenticorp.png",
+    "curve_textcnn_weibo.png"
+  ]
+}

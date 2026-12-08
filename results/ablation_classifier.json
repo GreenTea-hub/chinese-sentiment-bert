@@ -1,0 +1,54 @@
+[
+  {
+    "arm": "base",
+    "desc": "全量微调（基线）",
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "lr": 2e-05,
+    "device": "cuda",
+    "trainable_params_m": 102.27,
+    "best_val_acc": 0.9175,
+    "test_accuracy": 0.888030888030888,
+    "test_macro_f1": 0.8731661829023234,
+    "history_epochs": 3
+  },
+  {
+    "arm": "freeze6",
+    "desc": "冻结编码器前 6 层",
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "lr": 2e-05,
+    "device": "cuda",
+    "trainable_params_m": 59.74,
+    "best_val_acc": 0.9227,
+    "test_accuracy": 0.888030888030888,
+    "test_macro_f1": 0.8734179348467229,
+    "history_epochs": 3
+  },
+  {
+    "arm": "lr1e-5",
+    "desc": "学习率 1e-5",
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "lr": 1e-05,
+    "device": "cuda",
+    "trainable_params_m": 102.27,
+    "best_val_acc": 0.9201,
+    "test_accuracy": 0.8906048906048906,
+    "test_macro_f1": 0.872033837551079,
+    "history_epochs": 3
+  },
+  {
+    "arm": "scratch",
+    "desc": "编码器随机初始化（无预训练）",
+    "dataset": "chnsenticorp",
+    "epochs": 3,
+    "lr": 2e-05,
+    "device": "cuda",
+    "trainable_params_m": 102.27,
+    "best_val_acc": 0.8724,
+    "test_accuracy": 0.8288288288288288,
+    "test_macro_f1": 0.7839920737939814,
+    "history_epochs": 3
+  }
+]

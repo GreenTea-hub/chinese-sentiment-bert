@@ -1,0 +1,27 @@
+{
+  "source_dataset": "chnsenticorp",
+  "target_dataset": "douban",
+  "model": "bert",
+  "device": "cpu",
+  "n_total": 119,
+  "n_binary": 113,
+  "n_neutral_excluded": 6,
+  "metrics": {
+    "accuracy": 0.7079646017699115,
+    "macro_precision": 0.5748577524893315,
+    "macro_recall": 0.7043689320388349,
+    "macro_f1": 0.5567573992630452
+  },
+  "negative_recall": 0.7,
+  "confusion_matrix": [
+    [
+      7,
+      3
+    ],
+    [
+      30,
+      73
+    ]
+  ],
+  "label_note": "豆瓣为星级弱标签；中性样本因源模型二分类被剔除"
+}
