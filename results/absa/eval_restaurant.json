@@ -1,0 +1,66 @@
+{
+  "domain": "restaurant",
+  "folds": [
+    {
+      "fold": 1,
+      "epoch": 3,
+      "ate_f1_cv": 0.6379,
+      "aspect_f1_cv": 0.4714,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.6777,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 2,
+      "epoch": 3,
+      "ate_f1_cv": 0.6008,
+      "aspect_f1_cv": 0.4329,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.6353,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 3,
+      "epoch": 3,
+      "ate_f1_cv": 0.6219,
+      "aspect_f1_cv": 0.4922,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.6533,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 4,
+      "epoch": 3,
+      "ate_f1_cv": 0.6052,
+      "aspect_f1_cv": 0.4588,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.619,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 5,
+      "epoch": 3,
+      "ate_f1_cv": 0.5915,
+      "aspect_f1_cv": 0.4612,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.6405,
+      "n_official_sent": 800
+    }
+  ],
+  "aspect_f1_cv": {
+    "mean": 0.4633,
+    "std": 0.02150372060830405,
+    "n": 5
+  },
+  "ate_f1_cv": {
+    "mean": 0.61146,
+    "std": 0.018434288703391845,
+    "n": 5
+  },
+  "ate_f1_official": {
+    "mean": 0.64516,
+    "std": 0.021956730175506547,
+    "n": 5
+  },
+  "note": "官方测试集无极性金标注，Aspect-F1 为训练集交叉验证口径"
+}

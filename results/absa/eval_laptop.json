@@ -1,0 +1,66 @@
+{
+  "domain": "laptop",
+  "folds": [
+    {
+      "fold": 1,
+      "epoch": 3,
+      "ate_f1_cv": 0.3483,
+      "aspect_f1_cv": 0.2488,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.3981,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 2,
+      "epoch": 3,
+      "ate_f1_cv": 0.3863,
+      "aspect_f1_cv": 0.2808,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.4041,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 3,
+      "epoch": 3,
+      "ate_f1_cv": 0.3901,
+      "aspect_f1_cv": 0.2679,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.3757,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 4,
+      "epoch": 3,
+      "ate_f1_cv": 0.3928,
+      "aspect_f1_cv": 0.2993,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.4085,
+      "n_official_sent": 800
+    },
+    {
+      "fold": 5,
+      "epoch": 3,
+      "ate_f1_cv": 0.3473,
+      "aspect_f1_cv": 0.2798,
+      "has_polarity_gold": true,
+      "ate_f1_official": 0.3413,
+      "n_official_sent": 800
+    }
+  ],
+  "aspect_f1_cv": {
+    "mean": 0.27532,
+    "std": 0.018597768683366295,
+    "n": 5
+  },
+  "ate_f1_cv": {
+    "mean": 0.37296,
+    "std": 0.02308631629342368,
+    "n": 5
+  },
+  "ate_f1_official": {
+    "mean": 0.38554,
+    "std": 0.027764149545772155,
+    "n": 5
+  },
+  "note": "官方测试集无极性金标注，Aspect-F1 为训练集交叉验证口径"
+}

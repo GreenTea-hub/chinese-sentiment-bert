@@ -135,6 +135,8 @@ def main():
     parser.add_argument("--domain", choices=["restaurant", "laptop", "all"],
                         default="all")
     parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument("--start-fold", type=int, default=1,
+                        help="从第几折开始跑；已完成的折会自动纳入汇总，不重训")
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--dry-run", action="store_true", help="只打印将要执行的命令")
@@ -150,7 +152,7 @@ def main():
     summary = {}
     for dom in domains:
         records = []
-        for k in range(1, args.folds + 1):
+        for k in range(args.start_fold, args.folds + 1):
             tc = train_cmd(dom, k, args.epochs, args.device)
             ec = eval_cmd(dom, k, args.device)
             if args.dry_run:
@@ -164,11 +166,22 @@ def main():
             print(f"===== {dom} fold{k} / official eval =====")
             subprocess.run(ec, cwd=PROJECT_DIR, env=run_env())
             records.append(collect_fold(dom, k))
-        if not args.dry_run and records:
-            summary[dom] = summarize(dom, records)
+        if not args.dry_run:
+            # 把此前批次已跑完的折一并纳入，支持断点续跑而不重训
+            done = {r["fold"] for r in records}
+            for k in range(1, args.folds + 1):
+                if k in done:
+                    continue
+                run_dir = os.path.join(OUT_DIR, f"{DOMAIN_TAG[dom]}__fold{k}")
+                if os.path.exists(os.path.join(run_dir, "history.json")):
+                    records.append(collect_fold(dom, k))
+            records.sort(key=lambda r: r["fold"])
+            if records:
+                summary[dom] = summarize(dom, records)
 
     if args.dry_run:
-        print(f"\n共 {len(domains) * args.folds * 2} 条命令（训练 + 评测各半）")
+        print(f"\n共 {len(domains) * (args.folds - args.start_fold + 1) * 2} "
+              f"条命令（训练 + 评测各半）")
         return 0
 
     if summary:

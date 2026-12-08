@@ -1,0 +1,365 @@
+{
+  "summary": {
+    "sentences": 608,
+    "gold_aspects": 757,
+    "pred_aspects": 1147,
+    "span_exact": 613,
+    "miss": 53,
+    "boundary": 91,
+    "spurious": 443,
+    "polarity_correct": 453,
+    "polarity_error": 160,
+    "polarity_unknown": 0,
+    "span_exact_rate": 0.8098,
+    "miss_rate": 0.07,
+    "boundary_rate": 0.1202,
+    "polarity_acc": 0.739
+  },
+  "examples": [
+    {
+      "type": "spurious",
+      "text": "This is where the aforementioned line was.",
+      "pred_span": [
+        6,
+        7
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "I would highly recommend this place to everyone for any occasion!",
+      "pred_span": [
+        6,
+        7
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "miss",
+      "text": "It's the perfect restaurant for NY life style, it got cool design, awsome drinks and food and lot's of good looking people eating and hanging at the pink bar...",
+      "gold_span": [
+        36,
+        37
+      ],
+      "gold": "neutral"
+    },
+    {
+      "type": "spurious",
+      "text": "It's the perfect restaurant for NY life style, it got cool design, awsome drinks and food and lot's of good looking people eating and hanging at the pink bar...",
+      "pred_span": [
+        6,
+        7
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "It's the perfect restaurant for NY life style, it got cool design, awsome drinks and food and lot's of good looking people eating and hanging at the pink bar...",
+      "pred_span": [
+        23,
+        24
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "It's the perfect restaurant for NY life style, it got cool design, awsome drinks and food and lot's of good looking people eating and hanging at the pink bar...",
+      "pred_span": [
+        30,
+        31
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "polarity",
+      "text": "kalbi and nebbiolo do work together.",
+      "gold": "neutral",
+      "pred": "positive"
+    },
+    {
+      "type": "polarity",
+      "text": "kalbi and nebbiolo do work together.",
+      "gold": "neutral",
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "A one women show!",
+      "pred_span": [
+        4,
+        5
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "Stumbled upon this gem of a pizza place and I will be going back frequently.",
+      "pred_span": [
+        7,
+        9
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "boundary",
+      "text": "Once they ran out of Gnochi and made it for me from scratch!",
+      "gold_span": [
+        6,
+        9
+      ],
+      "pred_span": [
+        6,
+        7
+      ]
+    },
+    {
+      "type": "boundary",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "gold_span": [
+        43,
+        47
+      ],
+      "pred_span": [
+        43,
+        44
+      ]
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        6,
+        7
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        8,
+        9
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        11,
+        12
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        18,
+        19
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        20,
+        22
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        23,
+        24
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "After being told that our party of three would be seated in 10 minutes and watching other parties (multiples of 2 and higher) seated for 40 minutes, the three of us were squished into a small 2-person table.",
+      "pred_span": [
+        27,
+        28
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "No apologies during restaurant week.",
+      "pred_span": [
+        2,
+        3
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "No apologies during restaurant week.",
+      "pred_span": [
+        4,
+        5
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "Unless you are eating in the Pizzeria side of this place, and are not in a rush, this place is a bad idea.",
+      "pred_span": [
+        7,
+        10
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "polarity",
+      "text": "You are paying for the atmosphere, which is nice, but can be had in numerous places in Bay Ridge.",
+      "gold": "conflict",
+      "pred": "positive"
+    },
+    {
+      "type": "polarity",
+      "text": "Plus, when our entrees were held up in the kitchen on a busy Saturday night, the owner sent over complimentary summer rolls to hold us over!",
+      "gold": "positive",
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "Plus, when our entrees were held up in the kitchen on a busy Saturday night, the owner sent over complimentary summer rolls to hold us over!",
+      "pred_span": [
+        13,
+        14
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "polarity",
+      "text": "While they keep the capex to a minimum, they do put some cash into the bagels, because they among the best in the city.",
+      "gold": "neutral",
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "While they keep the capex to a minimum, they do put some cash into the bagels, because they among the best in the city.",
+      "pred_span": [
+        15,
+        16
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "polarity",
+      "text": "The servers give you some sample slices of your order while you wait (shortly I might add).",
+      "gold": "positive",
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "The servers give you some sample slices of your order while you wait (shortly I might add).",
+      "pred_span": [
+        6,
+        8
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "The servers give you some sample slices of your order while you wait (shortly I might add).",
+      "pred_span": [
+        10,
+        11
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "Seriously, this place kicks ass.",
+      "pred_span": [
+        4,
+        5
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "polarity",
+      "text": "Based on the reviews for dinner, this is a place I would reconsider revisiting for that, but definitely not for Dim Sum again.",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "type": "spurious",
+      "text": "Based on the reviews for dinner, this is a place I would reconsider revisiting for that, but definitely not for Dim Sum again.",
+      "pred_span": [
+        4,
+        5
+      ],
+      "pred": "negative"
+    },
+    {
+      "type": "spurious",
+      "text": "Based on the reviews for dinner, this is a place I would reconsider revisiting for that, but definitely not for Dim Sum again.",
+      "pred_span": [
+        11,
+        12
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "spurious",
+      "text": "Its location is good and the fact that Hutner College is near and their prices are very reasonable, makes students go back to Suan again and again.",
+      "pred_span": [
+        11,
+        12
+      ],
+      "pred": "positive"
+    },
+    {
+      "type": "miss",
+      "text": "The soup for the udon was soy sauce and water.",
+      "gold_span": [
+        2,
+        7
+      ],
+      "gold": "negative"
+    },
+    {
+      "type": "boundary",
+      "text": "The soup for the udon was soy sauce and water.",
+      "gold_span": [
+        8,
+        10
+      ],
+      "pred_span": [
+        8,
+        12
+      ]
+    },
+    {
+      "type": "boundary",
+      "text": "The soup for the udon was soy sauce and water.",
+      "gold_span": [
+        11,
+        12
+      ],
+      "pred_span": [
+        8,
+        12
+      ]
+    },
+    {
+      "type": "polarity",
+      "text": "When we notified him that he didn't mention the specials, he didn't apologize but let us know that we made a very good decision regardless.",
+      "gold": "neutral",
+      "pred": "negative"
+    },
+    {
+      "type": "polarity",
+      "text": "The Dim Sum was so-so, but not spectacular.",
+      "gold": "neutral",
+      "pred": "conflict"
+    }
+  ]
+}
