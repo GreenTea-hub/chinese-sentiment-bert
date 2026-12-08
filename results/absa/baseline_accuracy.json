@@ -1,0 +1,182 @@
+[
+  {
+    "model": "td_lstm",
+    "domain": "restaurant",
+    "fold": 1,
+    "n_train": 2936,
+    "n_test": 757,
+    "val_acc": 0.5905,
+    "sec_per_epoch": 6.0
+  },
+  {
+    "model": "td_lstm",
+    "domain": "laptop",
+    "fold": 1,
+    "n_train": 1900,
+    "n_test": 458,
+    "val_acc": 0.3734,
+    "sec_per_epoch": 3.9
+  },
+  {
+    "model": "td_lstm",
+    "domain": "restaurant",
+    "fold": 2,
+    "n_train": 3010,
+    "n_test": 683,
+    "val_acc": 0.5344,
+    "sec_per_epoch": 6.1
+  },
+  {
+    "model": "td_lstm",
+    "domain": "laptop",
+    "fold": 2,
+    "n_train": 1923,
+    "n_test": 435,
+    "val_acc": 0.4299,
+    "sec_per_epoch": 3.9
+  },
+  {
+    "model": "td_lstm",
+    "domain": "restaurant",
+    "fold": 3,
+    "n_train": 2975,
+    "n_test": 718,
+    "val_acc": 0.6253,
+    "sec_per_epoch": 6.1
+  },
+  {
+    "model": "td_lstm",
+    "domain": "laptop",
+    "fold": 3,
+    "n_train": 1882,
+    "n_test": 476,
+    "val_acc": 0.4034,
+    "sec_per_epoch": 3.9
+  },
+  {
+    "model": "td_lstm",
+    "domain": "restaurant",
+    "fold": 4,
+    "n_train": 2903,
+    "n_test": 790,
+    "val_acc": 0.5734,
+    "sec_per_epoch": 6.0
+  },
+  {
+    "model": "td_lstm",
+    "domain": "laptop",
+    "fold": 4,
+    "n_train": 1890,
+    "n_test": 468,
+    "val_acc": 0.4124,
+    "sec_per_epoch": 3.8
+  },
+  {
+    "model": "td_lstm",
+    "domain": "restaurant",
+    "fold": 5,
+    "n_train": 2948,
+    "n_test": 745,
+    "val_acc": 0.604,
+    "sec_per_epoch": 6.1
+  },
+  {
+    "model": "td_lstm",
+    "domain": "laptop",
+    "fold": 5,
+    "n_train": 1837,
+    "n_test": 521,
+    "val_acc": 0.4127,
+    "sec_per_epoch": 3.8
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "restaurant",
+    "fold": 1,
+    "n_train": 2936,
+    "n_test": 757,
+    "val_acc": 0.5852,
+    "sec_per_epoch": 1.5
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "laptop",
+    "fold": 1,
+    "n_train": 1900,
+    "n_test": 458,
+    "val_acc": 0.3581,
+    "sec_per_epoch": 1.0
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "restaurant",
+    "fold": 2,
+    "n_train": 3010,
+    "n_test": 683,
+    "val_acc": 0.5417,
+    "sec_per_epoch": 1.6
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "laptop",
+    "fold": 2,
+    "n_train": 1923,
+    "n_test": 435,
+    "val_acc": 0.4023,
+    "sec_per_epoch": 1.0
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "restaurant",
+    "fold": 3,
+    "n_train": 2975,
+    "n_test": 718,
+    "val_acc": 0.6198,
+    "sec_per_epoch": 1.5
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "laptop",
+    "fold": 3,
+    "n_train": 1882,
+    "n_test": 476,
+    "val_acc": 0.3424,
+    "sec_per_epoch": 1.0
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "restaurant",
+    "fold": 4,
+    "n_train": 2903,
+    "n_test": 790,
+    "val_acc": 0.5747,
+    "sec_per_epoch": 1.5
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "laptop",
+    "fold": 4,
+    "n_train": 1890,
+    "n_test": 468,
+    "val_acc": 0.3718,
+    "sec_per_epoch": 1.0
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "restaurant",
+    "fold": 5,
+    "n_train": 2948,
+    "n_test": 745,
+    "val_acc": 0.6094,
+    "sec_per_epoch": 1.5
+  },
+  {
+    "model": "ata_lstm",
+    "domain": "laptop",
+    "fold": 5,
+    "n_train": 1837,
+    "n_test": 521,
+    "val_acc": 0.3839,
+    "sec_per_epoch": 0.9
+  }
+]
