@@ -1,0 +1,141 @@
+{
+  "target_dataset": "jd",
+  "target_source": "https://modelscope.cn/datasets/DAMO_NLP/jd",
+  "n_test": 4988,
+  "device": "cuda",
+  "note": "源模型为二分类，京东标签 0/1 直接对应；无样本剔除",
+  "results": [
+    {
+      "source_dataset": "chnsenticorp",
+      "model": "textcnn",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.6850441058540497,
+        "macro_precision": 0.7141747481404764,
+        "macro_recall": 0.6887933318181884,
+        "macro_f1": 0.6765783994688985
+      },
+      "confusion_matrix": [
+        [
+          1305,
+          1242
+        ],
+        [
+          329,
+          2112
+        ]
+      ]
+    },
+    {
+      "source_dataset": "chnsenticorp",
+      "model": "bilstm",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.6637931034482759,
+        "macro_precision": 0.7295013988111849,
+        "macro_recall": 0.6693143904830883,
+        "macro_f1": 0.6422135117493222
+      },
+      "confusion_matrix": [
+        [
+          1043,
+          1504
+        ],
+        [
+          173,
+          2268
+        ]
+      ]
+    },
+    {
+      "source_dataset": "chnsenticorp",
+      "model": "bert",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.8718925421010425,
+        "macro_precision": 0.8755090612415167,
+        "macro_recall": 0.8729641848367448,
+        "macro_f1": 0.8717622382388509
+      },
+      "confusion_matrix": [
+        [
+          2095,
+          452
+        ],
+        [
+          187,
+          2254
+        ]
+      ]
+    },
+    {
+      "source_dataset": "weibo",
+      "model": "textcnn",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.5505212510024058,
+        "macro_precision": 0.5522932615537546,
+        "macro_recall": 0.5516991739243235,
+        "macro_f1": 0.5496610506664218
+      },
+      "confusion_matrix": [
+        [
+          1264,
+          1283
+        ],
+        [
+          959,
+          1482
+        ]
+      ]
+    },
+    {
+      "source_dataset": "weibo",
+      "model": "bilstm",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.5340817963111467,
+        "macro_precision": 0.5356873099797523,
+        "macro_recall": 0.5352693411387424,
+        "macro_f1": 0.5331570473193438
+      },
+      "confusion_matrix": [
+        [
+          1221,
+          1326
+        ],
+        [
+          998,
+          1443
+        ]
+      ]
+    },
+    {
+      "source_dataset": "weibo",
+      "model": "bert",
+      "target_dataset": "jd",
+      "n_test": 4988,
+      "metrics": {
+        "accuracy": 0.6627906976744186,
+        "macro_precision": 0.7500051775913845,
+        "macro_recall": 0.6689210479205601,
+        "macro_f1": 0.6353636360475506
+      },
+      "confusion_matrix": [
+        [
+          969,
+          1578
+        ],
+        [
+          104,
+          2337
+        ]
+      ]
+    }
+  ]
+}
