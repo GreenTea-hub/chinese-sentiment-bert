@@ -1,0 +1,44 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>BERT 消融与预训练模型对比</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 20 }} />
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>消融（ChnSentiCorp）</Text>
+  <Box style={{ height: 10 }} />
+  {[
+    ['配置', '可训练参数', 'Acc', 'Macro-F1'],
+    ['全量微调', '102.27M', '0.8880', '0.8732'],
+    ['冻结前 6 层', '59.74M', '0.8880', '0.8734'],
+    ['lr = 1e-5', '102.27M', '0.8906', '0.8720'],
+    ['随机初始化', '102.27M', '0.8288', '0.7840'],
+  ].map((row, i) => (
+    <Box key={i} style={{ flexDirection: 'row', height: 46, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF') }}>
+      <Box style={{ width: 340, paddingLeft: 12 }}><Text style={{ fontSize: 19, fontWeight: i === 0 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+      <Box style={{ width: 240 }}><Text style={{ fontSize: 19, color: i === 0 ? '#FFFFFF' : '#4A5568' }}>{row[1]}</Text></Box>
+      <Box style={{ flex: 1 }}><Text style={{ fontSize: 19, color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[2]}</Text></Box>
+      <Box style={{ flex: 1 }}><Text style={{ fontSize: 19, color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[3]}</Text></Box>
+    </Box>
+  ))}
+  <Box style={{ height: 24 }} />
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>中文预训练模型对比</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ flexDirection: 'row', gap: 20 }}>
+    <Box style={{ flex: 1, padding: 14, background: '#E8EFF8', borderRadius: 6 }}>
+      <Text style={{ fontSize: 21, color: '#1A2230' }}>bert-base-chinese</Text>
+      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#1E4FA8' }}>0.8880 / 0.8732</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 14, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 21, color: '#1A2230' }}>chinese-roberta-wwm-ext</Text>
+      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#4A5568' }}>0.8829 / 0.8681</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 18 }} />
+  <Box style={{ padding: 14, background: '#FFFFFF', borderLeft: '5px solid #D9534F' }}>
+    <Text style={{ fontSize: 20, color: '#1A2230' }}>
+      预训练权重贡献 6.0 点 Acc / 8.9 点 F1；冻结前 6 层不掉点且参数减少 42%；
+      RoBERTa-wwm-ext 未超越 BERT，支持主模型选型。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>06 / 11</Text></Box>
+</Slide>

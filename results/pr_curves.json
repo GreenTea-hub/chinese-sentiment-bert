@@ -1,0 +1,56 @@
+[
+  {
+    "model": "bert",
+    "dataset": "chnsenticorp",
+    "device": "cuda",
+    "average_precision": 0.9777,
+    "n_test": 777,
+    "positive_rate": 0.6834,
+    "figure": "results\\figures\\pr_bert_chnsenticorp.png"
+  },
+  {
+    "model": "bilstm",
+    "dataset": "chnsenticorp",
+    "device": "cuda",
+    "average_precision": 0.9322,
+    "n_test": 777,
+    "positive_rate": 0.6834,
+    "figure": "results\\figures\\pr_bilstm_chnsenticorp.png"
+  },
+  {
+    "model": "textcnn",
+    "dataset": "chnsenticorp",
+    "device": "cuda",
+    "average_precision": 0.9309,
+    "n_test": 777,
+    "positive_rate": 0.6834,
+    "figure": "results\\figures\\pr_textcnn_chnsenticorp.png"
+  },
+  {
+    "model": "bert",
+    "dataset": "weibo",
+    "device": "cuda",
+    "average_precision": 0.9978,
+    "n_test": 19988,
+    "positive_rate": 0.5031,
+    "figure": "results\\figures\\pr_bert_weibo.png"
+  },
+  {
+    "model": "bilstm",
+    "dataset": "weibo",
+    "device": "cuda",
+    "average_precision": 0.997,
+    "n_test": 19988,
+    "positive_rate": 0.5031,
+    "figure": "results\\figures\\pr_bilstm_weibo.png"
+  },
+  {
+    "model": "textcnn",
+    "dataset": "weibo",
+    "device": "cuda",
+    "average_precision": 0.9984,
+    "n_test": 19988,
+    "positive_rate": 0.5031,
+    "figure": "results\\figures\\pr_textcnn_weibo.png"
+  }
+]

@@ -48,6 +48,15 @@ function card(r) {
       <span class="tag ${cls}">${r.label}</span>
       <span class="conf">置信度 ${pct}%</span>
     </div>`;
+  if (r.probabilities) {
+    const dist = Object.entries(r.probabilities)
+      .map(([k, v]) => `${k} ${(v * 100).toFixed(1)}%`).join(" · ");
+    html += `<p class="hint">概率分布：${dist}</p>`;
+  }
+  // 进展报告"系统完善"要求低置信度提示
+  if (r.confidence < 0.6) {
+    html += `<p class="warn">置信度偏低，结果仅供参考，建议人工复核。</p>`;
+  }
   if (r.aspects && r.aspects.length) {
     html += `<table class="aspects">
       <thead><tr><th>方面</th><th>情感</th></tr></thead><tbody>`;
