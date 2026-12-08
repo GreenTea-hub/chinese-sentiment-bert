@@ -1,0 +1,21 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>目录</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 28 }} />
+  {[
+    { n: '01', t: '任务与技术方案', d: '核心任务、五层架构、四人分工' },
+    { n: '02', t: '情感极性分类实验', d: '五方法对比、BERT 消融、预训练模型、跨领域迁移' },
+    { n: '03', t: '方面级情感分析实验', d: '双口径评测、消融、传统基线与流水线对比' },
+    { n: '04', t: '系统封装与效率', d: '模型常驻服务、Web 界面、推理耗时与错误归因' },
+    { n: '05', t: '结论、局限与展望', d: '主要发现、未实现项与后续工作' },
+  ].map((x, i) => (
+    <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 24, height: 88, padding: 16, borderBottom: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#3D7BD9', width: 70 }}>{x.n}</Text>
+      <Box>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1A2230' }}>{x.t}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568' }}>{x.d}</Text>
+      </Box>
+    </Box>
+  ))}
+</Slide>

@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>误差归因与系统效率</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 22 }} />
+  <Box style={{ flexDirection: 'row', gap: 30 }}>
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>误差归因（Restaurant fold1）</Text>
+      <Box style={{ height: 12 }} />
+      {[
+        ['span 命中', '613 / 757（81.0%）'],
+        ['漏检', '53（7.0%）'],
+        ['边界偏移', '91（12.0%）'],
+        ['过检', '443（预测 1147 vs gold 757）'],
+        ['极性判反', '160（极性准确率 0.739）'],
+      ].map((r, i) => (
+        <Box key={i} style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 12, background: i === 3 ? '#FDECEA' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF'), marginBottom: 6 }}>
+          <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: i === 3 ? 'bold' : 'normal' }}>{r[0]}</Text>
+          <Text style={{ fontSize: 18, color: i === 3 ? '#D9534F' : '#4A5568' }}>{r[1]}</Text>
+        </Box>
+      ))}
+      <Box style={{ height: 10 }} />
+      <Text style={{ fontSize: 19, color: '#1A2230' }}>
+        主要误差是过检：精确率仅 0.53。优先加抽取侧解码约束，而非继续调极性头。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>推理与系统效率</Text>
+      <Box style={{ height: 12 }} />
+      {[
+        ['每请求重载（冷启动）', '7.42 s'],
+        ['每请求重载（热态）', '0.69 s'],
+        ['模型常驻', '0.13–0.15 s'],
+        ['ABSA 单条 P50', '8.6 ms'],
+        ['批量吞吐（batch 32）', '2582 条/秒'],
+        ['参数量 / 权重', '109.49M / 438MB'],
+      ].map((r, i) => (
+        <Box key={i} style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 10, background: i === 2 ? '#E8EFF8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF'), marginBottom: 6 }}>
+          <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: i === 2 ? 'bold' : 'normal' }}>{r[0]}</Text>
+          <Text style={{ fontSize: 19, color: i === 2 ? '#1E4FA8' : '#4A5568', fontWeight: i === 2 ? 'bold' : 'normal' }}>{r[1]}</Text>
+        </Box>
+      ))}
+      <Box style={{ height: 10 }} />
+      <Text style={{ fontSize: 19, color: '#1A2230' }}>
+        概率分布输出 + 低置信度提示；62 项单测与 CI 覆盖核心模块。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>10 / 11</Text></Box>
+</Slide>

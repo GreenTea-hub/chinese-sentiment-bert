@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>跨领域迁移：酒店 → 豆瓣</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 34 }} />
+  <Text style={{ fontSize: 22, color: '#4A5568' }}>
+    酒店评论训练的 BERT 直接评测豆瓣电影短评（119 条，剔除 6 条中性后 113 条二分类）
+  </Text>
+  <Box style={{ height: 26 }} />
+  <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 60 }}>
+    <Box>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>域内 Accuracy</Text>
+      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#3D7BD9' }}>0.888</Text>
+    </Box>
+    <Box>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>跨域 Accuracy</Text>
+      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#D9534F' }}>0.708</Text>
+    </Box>
+    <Box>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>跨域 Macro-F1</Text>
+      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#1E4FA8' }}>0.557</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 40 }} />
+  <Box style={{ padding: 20, background: '#E8EFF8', borderRadius: 6 }}>
+    <Text style={{ fontSize: 22, color: '#1A2230' }}>
+      准确率下降 18 点，Macro-F1 下降 31 点。豆瓣正类占 91%，模型明显偏向判正；
+      负类召回 0.700。豆瓣为星级弱标签，只作泛化趋势参考。
+    </Text>
+  </Box>
+  <Box style={{ height: 20 }} />
+  <Box style={{ padding: 16, background: '#F7F9FC', borderLeft: '5px solid #1E4FA8' }}>
+    <Text style={{ fontSize: 21, color: '#1A2230' }}>
+      判断：单领域微调不足以支撑跨平台部署，上线前需目标领域标注数据或领域适配。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>07 / 11</Text></Box>
+</Slide>

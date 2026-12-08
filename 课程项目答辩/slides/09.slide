@@ -1,0 +1,42 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>ABSA 关键发现：任务冲突与联合优势</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 22 }} />
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>发现一：极性监督对方面抽取是干扰（5 折，ATE-F1）</Text>
+  <Box style={{ height: 12 }} />
+  {[
+    ['领域', '联合训练', '去掉极性监督', '变化'],
+    ['Restaurant', '0.6115 ± 0.0184', '0.7153 ± 0.0277', '+10.4'],
+    ['Laptop', '0.3730 ± 0.0231', '0.6381 ± 0.0289', '+26.5'],
+  ].map((row, i) => (
+    <Box key={i} style={{ flexDirection: 'row', height: 50, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF') }}>
+      <Box style={{ width: 240, paddingLeft: 12 }}><Text style={{ fontSize: 19, fontWeight: i === 0 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+      {row.slice(1).map((v, j) => (
+        <Box key={j} style={{ flex: 1 }}><Text style={{ fontSize: 19, color: i === 0 ? '#FFFFFF' : (j === 2 ? '#D9534F' : '#1A2230'), fontWeight: j === 2 ? 'bold' : 'normal' }}>{v}</Text></Box>
+      ))}
+    </Box>
+  ))}
+  <Box style={{ height: 24 }} />
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>发现二：联合训练优于流水线（Aspect-F1）</Text>
+  <Box style={{ height: 12 }} />
+  <Box style={{ flexDirection: 'row', gap: 20 }}>
+    <Box style={{ flex: 1, padding: 14, background: '#E8EFF8', borderRadius: 6 }}>
+      <Text style={{ fontSize: 20, color: '#4A5568' }}>Restaurant</Text>
+      <Text style={{ fontSize: 22, color: '#1A2230' }}>联合 0.4633 ｜ 流水线 0.3535</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 14, background: '#E8EFF8', borderRadius: 6 }}>
+      <Text style={{ fontSize: 20, color: '#4A5568' }}>Laptop</Text>
+      <Text style={{ fontSize: 22, color: '#1A2230' }}>联合 0.2753 ｜ 流水线 0.1525</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 18 }} />
+  <Box style={{ padding: 14, background: '#F7F9FC', borderLeft: '5px solid #1E4FA8' }}>
+    <Text style={{ fontSize: 19, color: '#1A2230' }}>
+      传统基线 TD-LSTM / ATAE-LSTM 为 0.37–0.59，BERT 联合模型 0.74–0.76（同口径）。
+      联合训练共享上下文表示；拆成流水线后误差沿抽取→极性累积。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>09 / 11</Text></Box>
+</Slide>

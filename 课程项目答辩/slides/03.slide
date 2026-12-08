@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>任务与技术方案</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 20 }} />
+  <Text style={{ fontSize: 22, color: '#4A5568' }}>
+    两个任务：情感极性分类（核心）+ 方面级情感分析（扩展），覆盖数据到演示的完整流程。
+  </Text>
+  <Box style={{ height: 18 }} />
+  <Box style={{ flexDirection: 'row', gap: 18 }}>
+    {[
+      { n: '曾理', r: '组长 / 数据 / 报告', c: '数据模块、测试与 CI、统稿' },
+      { n: '谢嘉辉', r: '分类模块', c: '五方法评测、消融、预训练对比' },
+      { n: '王文挺', r: 'ABSA 模块', c: '联合模型、基线、误差归因' },
+      { n: '邱润峰', r: '评测与系统', c: 'Flask 服务、可视化、PPT' },
+    ].map((x, i) => (
+      <Box key={i} style={{ flex: 1, padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1E4FA8' }}>{x.n}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568' }}>{x.r}</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>{x.c}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ height: 26 }} />
+  <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C' }}>五层架构</Text>
+  <Box style={{ height: 14 }} />
+  {[
+    '数据处理层　清洗 · 分词 · 标签映射 · 划分（JSONL）',
+    '表示层　　　bert-base-chinese（分类）/ bert-base-uncased（ABSA）',
+    '任务头　　　[CLS] 分类头 / BIO 抽取头 + 方面极性头',
+    '基线　　　　词典 · TF-IDF+SVM · TextCNN · BiLSTM · TD-LSTM / ATAE-LSTM',
+    '推理封装　　模型常驻服务 + Flask 单页演示 + 批量预测',
+  ].map((t, i) => (
+    <Box key={i} style={{ padding: 10, background: i % 2 === 0 ? '#E8EFF8' : '#FFFFFF', borderLeft: '4px solid #3D7BD9', marginBottom: 6 }}>
+      <Text style={{ fontSize: 19, color: '#1A2230' }}>{t}</Text>
+    </Box>
+  ))}
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>03 / 11</Text></Box>
+</Slide>

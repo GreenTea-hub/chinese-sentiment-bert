@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>ABSA：五折主结果</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 20 }} />
+  {[
+    ['领域', 'Aspect-F1（5 折）', 'ATE-F1（5 折）', 'ATE-F1（官方测试集）'],
+    ['Restaurant', '0.4633 ± 0.0215', '0.6115 ± 0.0184', '0.6452 ± 0.0220'],
+    ['Laptop', '0.2753 ± 0.0186', '0.3730 ± 0.0231', '0.3855 ± 0.0278'],
+  ].map((row, i) => (
+    <Box key={i} style={{ flexDirection: 'row', height: 64, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i === 1 ? '#E8EFF8' : '#F7F9FC') }}>
+      <Box style={{ width: 240, paddingLeft: 12 }}><Text style={{ fontSize: 21, fontWeight: i === 0 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+      {row.slice(1).map((v, j) => (
+        <Box key={j} style={{ flex: 1 }}><Text style={{ fontSize: 20, color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{v}</Text></Box>
+      ))}
+    </Box>
+  ))}
+  <Box style={{ height: 28 }} />
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>方面情感分类准确率（span 命中样本）</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ flexDirection: 'row', gap: 20 }}>
+    <Box style={{ flex: 1, padding: 16, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 20, color: '#4A5568' }}>Restaurant</Text>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>0.7577 ± 0.0289</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 16, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 20, color: '#4A5568' }}>Laptop</Text>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>0.7391 ± 0.0460</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 22 }} />
+  <Box style={{ padding: 16, background: '#E8EFF8', borderLeft: '5px solid #1E4FA8' }}>
+    <Text style={{ fontSize: 20, color: '#1A2230' }}>
+      Restaurant 比 Laptop 高 18.8 点（Laptop 方面词更短、更依赖上下文）。标准差约 2 点，
+      说明单次 8:2 划分不可靠；此前报告中的 0.349 偏乐观。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>08 / 11</Text></Box>
+</Slide>

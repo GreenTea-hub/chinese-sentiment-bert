@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>结论、局限与展望</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 22 }} />
+  <Box style={{ flexDirection: 'row', gap: 24 }}>
+    <Box style={{ flex: 1, padding: 18, background: '#E8EFF8', borderRadius: 6 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>四条结论</Text>
+      <Box style={{ height: 12 }} />
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
+        ① 酒店评论 BERT 领先，微博轻量模型反超<br />
+        ② 冻结前 6 层不掉点，参数减少 42%<br />
+        ③ ABSA 中极性监督反而拖累抽取<br />
+        ④ 联合训练优于流水线 11–12 点
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 18, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>已说明的局限</Text>
+      <Box style={{ height: 12 }} />
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
+        二分类无中性；ABSA 仅英文有效<br />
+        官方测试集无极性金标注<br />
+        weibo 测试集 1.68% 与训练集重复<br />
+        消融两组为单折，只作方向参考<br />
+        预训练对比仅 3 轮
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 18, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>后续工作</Text>
+      <Box style={{ height: 12 }} />
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
+        三分类与中性样本补充<br />
+        反讽 / 隐式情感专项与数据增强<br />
+        词典覆盖度扩充（当前约 7%）<br />
+        电商评论、SemEval-2016 等数据<br />
+        中文 ABSA 语料与模型
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 30 }} />
+  <Box style={{ padding: 20, background: '#1E4FA8', borderRadius: 6 }}>
+    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>
+      代码、数据与实验记录已开源：github.com/GreenTea-hub/chinese-sentiment-bert
+    </Text>
+  </Box>
+  <Box style={{ height: 16 }} />
+  <Text style={{ fontSize: 18, color: '#4A5568', textAlign: 'center' }}>感谢各位老师批评指正</Text>
+</Slide>

@@ -1,0 +1,36 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>数据集与评测口径</Text>
+  <Box style={{ height: 10 }} />
+  <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
+  <Box style={{ height: 20 }} />
+  {[
+    ['数据集', '规模', '用途'],
+    ['ChnSentiCorp', '7,766 条（8:1:1，测试 777）', '情感极性分类'],
+    ['weibo_senti_100k', '10 万训练 + 19,988 官方测试', '情感极性分类'],
+    ['SemEval-2014 Task 4', 'Restaurant 3041+800 / Laptop 3045+800', '方面级情感分析'],
+    ['豆瓣电影短评', '119 条（星级弱标签）', '跨领域泛化验证'],
+  ].map((row, i) => (
+    <Box key={i} style={{ flexDirection: 'row', height: 56, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF') }}>
+      <Box style={{ width: 300, paddingLeft: 12 }}><Text style={{ fontSize: i === 0 ? 19 : 19, fontWeight: i === 0 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+      <Box style={{ width: 560 }}><Text style={{ fontSize: 18, color: i === 0 ? '#FFFFFF' : '#4A5568' }}>{row[1]}</Text></Box>
+      <Box style={{ flex: 1 }}><Text style={{ fontSize: 18, color: i === 0 ? '#FFFFFF' : '#4A5568' }}>{row[2]}</Text></Box>
+    </Box>
+  ))}
+  <Box style={{ height: 30 }} />
+  <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C' }}>两个必须说明的口径问题</Text>
+  <Box style={{ height: 12 }} />
+  <Box style={{ padding: 16, background: '#E8EFF8', borderRadius: 6 }}>
+    <Text style={{ fontSize: 20, color: '#1A2230' }}>
+      ① SemEval 官方测试集只有方面词与偏移，没有极性金标注（Gold 受许可限制不可再分发）。
+      因此 ATE-F1 在官方测试集上评，Aspect-F1 用训练集 5 折交叉验证，两者不可直接横比。
+    </Text>
+  </Box>
+  <Box style={{ height: 10 }} />
+  <Box style={{ padding: 16, background: '#F7F9FC', borderRadius: 6 }}>
+    <Text style={{ fontSize: 20, color: '#1A2230' }}>
+      ② weibo 测试集有 335 条（1.68%）与训练集文本重复，指标可能略偏高；ChnSentiCorp 无泄漏。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
+  <Box style={{ position: 'absolute', bottom: 20, right: 60 }}><Text style={{ fontSize: 14, color: '#1E4FA8' }}>04 / 11</Text></Box>
+</Slide>
