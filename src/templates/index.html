@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文文本情感分析系统</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>中文文本情感分析系统</h1>
+    <p class="sub">整体情感极性分类 + 方面级情感分析（BERT 微调 / ABSA 联合模型）</p>
+  </header>
+
+  <section class="card">
+    <label class="field">
+      <span class="label">输入文本</span>
+      <textarea id="text" rows="4"
+        placeholder="例如：这家店的食物很好吃，但服务很一般。&#10;每行一条可批量分析。"></textarea>
+    </label>
+    <div class="actions">
+      <button id="btn-single">分析</button>
+      <button id="btn-batch" class="ghost">批量分析</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden></section>
+
+  <footer class="foot">
+    <span id="health">模型状态加载中…</span>
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const CLS = { "积极": "pos", "消极": "neg", "中性": "neu", "未知": "neu" };
+
+function card(r) {
+  const cls = CLS[r.label] || "neu";
+  const pct = (r.confidence * 100).toFixed(1);
+  let html = `<article class="result">
+    <div class="result-head">
+      <span class="text">${escapeHtml(r.text)}</span>
+    </div>
+    <div class="result-body">
+      <span class="tag ${cls}">${r.label}</span>
+      <span class="conf">置信度 ${pct}%</span>
+    </div>`;
+  if (r.aspects && r.aspects.length) {
+    html += `<table class="aspects">
+      <thead><tr><th>方面</th><th>情感</th></tr></thead><tbody>`;
+    for (const a of r.aspects) {
+      html += `<tr><td>${escapeHtml(a.term)}</td>
+        <td><span class="tag ${CLS[a.polarity] || 'neu'}">${a.polarity}</span></td></tr>`;
+    }
+    html += `</tbody></table>`;
+  } else {
+    html += `<p class="hint">未抽取到方面（或 ABSA 模型未启用）</p>`;
+  }
+  if (r.latency_ms !== undefined) {
+    html += `<p class="hint">耗时 ${r.latency_ms} ms</p>`;
+  }
+  html += `</article>`;
+  return html;
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+async function single() {
+  const text = $("text").value.trim();
+  if (!text) { $("status").textContent = "请输入文本"; return; }
+  $("status").textContent = "分析中…";
+  try {
+    const r = await fetch("/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "请求失败");
+    $("results").hidden = false;
+    $("results").innerHTML = card(data);
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").textContent = "错误：" + e.message;
+  }
+}
+
+async function batch() {
+  const raw = $("text").value.trim();
+  if (!raw) { $("status").textContent = "请输入文本"; return; }
+  $("status").textContent = "批量分析中…";
+  try {
+    const r = await fetch("/analyze_batch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texts: raw })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "请求失败");
+    $("results").hidden = false;
+    $("results").innerHTML =
+      `<p class="hint">共 ${data.n} 条，总耗时 ${data.elapsed_ms} ms</p>` +
+      data.results.map(card).join("");
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").textContent = "错误：" + e.message;
+  }
+}
+
+async function health() {
+  try {
+    const r = await fetch("/health");
+    const d = await r.json();
+    $("health").textContent =
+      `模型 ${d.classifier}/${d.dataset} · 设备 ${d.device} · ` +
+      `加载 ${d.load_sec}s · ABSA ${d.absa_ready ? "已启用" : "未启用"}`;
+  } catch (e) {
+    $("health").textContent = "服务不可用";
+  }
+}
+
+$("btn-single").addEventListener("click", single);
+$("btn-batch").addEventListener("click", batch);
+$("text").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) single();
+});
+health();
+</script>
+</body>
+</html>
