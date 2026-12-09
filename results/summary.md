@@ -4,7 +4,7 @@
 
 | 方法 | ChnSentiCorp（酒店） | weibo_senti_100k |
 | --- | --- | --- |
-| 情感词典规则法 | 0.611 / 0.587 | 0.593 / 0.536 |
+| 情感词典规则法 | 0.500 / 0.445 | 0.689 / 0.669 |
 | TF-IDF + SVM | 0.870 / 0.856 | 0.966 / 0.966 |
 | TextCNN | 0.785 / 0.712 | 0.981 / 0.981 |
 | BiLSTM | 0.794 / 0.741 | 0.978 / 0.978 |
@@ -34,6 +34,12 @@
 - `curve_bilstm_weibo.png`（训练曲线）
 - `curve_textcnn_chnsenticorp.png`（训练曲线）
 - `curve_textcnn_weibo.png`（训练曲线）
+- `pr_bert_chnsenticorp.png`（训练曲线）
+- `pr_bert_weibo.png`（训练曲线）
+- `pr_bilstm_chnsenticorp.png`（训练曲线）
+- `pr_bilstm_weibo.png`（训练曲线）
+- `pr_textcnn_chnsenticorp.png`（训练曲线）
+- `pr_textcnn_weibo.png`（训练曲线）
 
 ## 口径说明
 

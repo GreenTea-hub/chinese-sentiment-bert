@@ -1,20 +1,24 @@
 # -*- coding: utf-8 -*-
-"""中文预训练模型对比：bert-base-chinese vs chinese-roberta-wwm-ext。
+"""中文预训练模型对比（支持任意多个模型）。
 
-开题报告 6.3 与进展报告「后续实验」都要求比较不同中文预训练模型。
-HF 官方不可达，模型通过 hf-mirror 直链下载到本地 .hf_cache/manual/。
+开题报告 6.3 计划比较 bert-base-chinese、BERT-wwm、RoBERTa-wwm-ext 三个模型。
+HF 官方不可达、镜像 API 有速率限制，模型统一用 hf-mirror 直链下载到
+`.hf_cache/manual/<org>/<model>/`，离线加载。
 
-流程：用相同超参微调第二个模型 -> 在同一测试集评测 -> 与基线对比并落盘。
+流程：同一份数据与超参依次微调每个模型 -> 同一测试集评测 -> 汇总表。
 产物：results/pretrain_compare.{json,md}
 
 用法（在项目根目录）：
     .venv\\Scripts\\python.exe scripts/compare_pretrained.py \\
-        --model-dir .hf_cache/manual/hfl/chinese-roberta-wwm-ext --device cuda
+        --extra chinese-roberta-wwm-ext=.hf_cache/manual/hfl/chinese-roberta-wwm-ext \\
+        --extra chinese-bert-wwm-ext=.hf_cache/manual/hfl/chinese-bert-wwm-ext \\
+        --device cuda
 """
 
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -33,6 +37,10 @@ OUT_JSON = os.path.join(PROJECT_DIR, "results", "pretrain_compare.json")
 OUT_MD = os.path.join(PROJECT_DIR, "results", "pretrain_compare.md")
 
 
+def slug(name):
+    return re.sub(r"[^0-9a-zA-Z]+", "_", name).strip("_")
+
+
 def run_env():
     env = os.environ.copy()
     env["HF_HOME"] = os.path.join(PROJECT_DIR, ".hf_cache")
@@ -40,77 +48,110 @@ def run_env():
     return env
 
 
-def evaluate_ckpt(name, device):
+def evaluate_ckpt(name, dataset, device):
     path = os.path.join(OUTPUT_DIR, f"{name}.pt")
     if not os.path.exists(path):
         return None
     ckpt = torch.load(path, map_location="cpu", weights_only=False)
     model = build_model("bert", ckpt)
     items = read_jsonl(os.path.join(PROJECT_DIR, "data", "processed",
-                                    "chnsenticorp", "test.jsonl"))
+                                    dataset, "test.jsonl"))
     preds = predict_labels(model, items, "bert", ckpt, device)
     y_true = [it["label_id"] for it in items]
     return evaluate_classification(y_true, preds, labels=[0, 1])
 
 
+def parse_extras(values):
+    out = []
+    for v in values or []:
+        if "=" not in v:
+            raise SystemExit(f"--extra 需要 NAME=PATH 形式，收到：{v}")
+        name, path = v.split("=", 1)
+        out.append((name.strip(), path.strip()))
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description="中文预训练模型对比")
-    parser.add_argument("--model-dir", required=True,
-                        help="第二个预训练模型的本地路径")
+    parser.add_argument("--extra", action="append", default=[],
+                        metavar="NAME=PATH",
+                        help="待比较的预训练模型名与本地路径，可重复")
     parser.add_argument("--dataset", default="chnsenticorp")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--reuse", action="store_true",
+                        help="已存在权重时跳过训练，只重新评测")
     args = parser.parse_args()
 
-    if not os.path.isdir(args.model_dir):
-        print(f"未找到模型目录: {args.model_dir}")
-        return 1
+    extras = parse_extras(args.extra)
+    if not extras:
+        parser.error("至少提供一个 --extra NAME=PATH")
 
     device = args.device
     if device == "cuda" and not torch.cuda.is_available():
         device = "cpu"
         print("未检测到 CUDA，回退 CPU")
 
-    out_name = f"bert_roberta_{args.dataset}"
-    cmd = [sys.executable, os.path.join(PROJECT_DIR, "src", "train.py"),
-           "--model", "bert", "--dataset", args.dataset,
-           "--pretrained", os.path.abspath(args.model_dir),
-           "--out-name", out_name, "--epochs", str(args.epochs),
-           "--device", device]
-    print("训练第二个模型:", " ".join(cmd[1:]))
-    if subprocess.run(cmd, cwd=PROJECT_DIR, env=run_env()).returncode != 0:
-        print("训练失败")
-        return 1
-
-    print("\n评测第二个模型 ...")
-    new_metrics = evaluate_ckpt(out_name, device)
-    if not new_metrics:
-        print("评测失败：未找到权重")
-        return 1
-
     base_metrics = None
     if os.path.exists(METRICS_JSON):
         with open(METRICS_JSON, encoding="utf-8") as f:
             base_metrics = (json.load(f).get(args.dataset) or {}).get("bert")
     if not base_metrics:
-        base_metrics = evaluate_ckpt(f"bert_{args.dataset}", device)
+        base_metrics = evaluate_ckpt(f"bert_{args.dataset}", args.dataset, device)
+    if not base_metrics:
+        print("缺少基线 bert 指标，先跑 scripts/eval_matrix.py")
+        return 1
 
-    rows = [
-        {"name": "bert-base-chinese", "accuracy": base_metrics["accuracy"],
-         "macro_f1": base_metrics["macro_f1"],
-         "source": "https://huggingface.co/bert-base-chinese"},
-        {"name": "chinese-roberta-wwm-ext",
-         "accuracy": new_metrics["accuracy"],
-         "macro_f1": new_metrics["macro_f1"],
-         "source": args.model_dir},
-    ]
+    rows = [{
+        "name": "bert-base-chinese",
+        "accuracy": base_metrics["accuracy"],
+        "macro_f1": base_metrics["macro_f1"],
+        "ckpt": f"bert_{args.dataset}",
+        "trained_this_run": False,
+    }]
+
+    for name, path in extras:
+        if not os.path.isdir(path):
+            print(f"[跳过] {name}：路径不存在 {path}")
+            continue
+        ckpt_name = f"bert_{slug(name)}_{args.dataset}"
+        ckpt_path = os.path.join(OUTPUT_DIR, f"{ckpt_name}.pt")
+
+        if args.reuse and os.path.exists(ckpt_path):
+            print(f"[复用] {name} 已有权重，跳过训练")
+        else:
+            cmd = [sys.executable, os.path.join(PROJECT_DIR, "src", "train.py"),
+                   "--model", "bert", "--dataset", args.dataset,
+                   "--pretrained", os.path.abspath(path),
+                   "--out-name", ckpt_name, "--epochs", str(args.epochs),
+                   "--device", device]
+            print(f"\n[训练] {name}")
+            if subprocess.run(cmd, cwd=PROJECT_DIR, env=run_env()).returncode != 0:
+                print(f"[失败] {name} 训练未完成，跳过")
+                continue
+
+        metrics = evaluate_ckpt(ckpt_name, args.dataset, device)
+        if not metrics:
+            print(f"[失败] {name} 评测未取到权重")
+            continue
+        rows.append({
+            "name": name,
+            "accuracy": metrics["accuracy"],
+            "macro_f1": metrics["macro_f1"],
+            "ckpt": ckpt_name,
+            "trained_this_run": not (args.reuse and os.path.exists(ckpt_path)),
+        })
+
+    base = rows[0]
+    for r in rows[1:]:
+        r["delta_accuracy"] = round(r["accuracy"] - base["accuracy"], 4)
+        r["delta_macro_f1"] = round(r["macro_f1"] - base["macro_f1"], 4)
+
     out = {
         "dataset": args.dataset,
         "device": str(device),
         "epochs": args.epochs,
         "models": rows,
-        "delta_accuracy": round(rows[1]["accuracy"] - rows[0]["accuracy"], 4),
-        "delta_macro_f1": round(rows[1]["macro_f1"] - rows[0]["macro_f1"], 4),
         "note": "相同超参（lr 2e-5 / batch 16 / 3 epoch / max_len 128），同一测试集",
     }
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
@@ -119,12 +160,12 @@ def main():
 
     lines = ["# 中文预训练模型对比", "",
              f"数据集 {args.dataset} | 相同超参 | {args.epochs} epoch", "",
-             "| 模型 | Accuracy | Macro-F1 |", "| --- | --- | --- |"]
+             "| 模型 | Accuracy | Macro-F1 | 相对基线 Acc |",
+             "| --- | --- | --- | --- |"]
     for r in rows:
-        lines.append(f"| {r['name']} | {r['accuracy']:.4f} | {r['macro_f1']:.4f} |")
-    lines += ["",
-              f"RoBERTa 相对 BERT：Accuracy {out['delta_accuracy']:+.4f}，"
-              f"Macro-F1 {out['delta_macro_f1']:+.4f}"]
+        d = "—" if "delta_accuracy" not in r else f"{r['delta_accuracy']:+.4f}"
+        lines.append(f"| {r['name']} | {r['accuracy']:.4f} | "
+                     f"{r['macro_f1']:.4f} | {d} |")
     with open(OUT_MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 

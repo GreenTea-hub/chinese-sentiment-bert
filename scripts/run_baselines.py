@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from config import DATA_DIR, OUTPUT_DIR  # noqa: E402
 from data.dataset import read_jsonl  # noqa: E402
+from models import lexicon  # noqa: E402
 from models.lexicon import predict  # noqa: E402
 from utils.metrics import evaluate_classification, get_confusion_matrix  # noqa: E402
 
@@ -74,7 +75,14 @@ def run_svm(train_items, test_items):
 def main():
     parser = argparse.ArgumentParser(description="词典法 + SVM 基线实验")
     parser.add_argument("--dataset", choices=DATASETS + ["all"], default="all")
+    parser.add_argument("--extended", action="store_true",
+                        help="启用 NTUSD 简体中文词典 + jieba 分词")
+    parser.add_argument("--out", default=None, help="结果文件名（默认 baseline_results.json）")
     args = parser.parse_args()
+
+    if args.extended:
+        n_pos, n_neg = lexicon.enable_external_lexicon()
+        print(f"已启用外部词典：积极 {n_pos} 词 / 消极 {n_neg} 词 + jieba 分词")
 
     targets = DATASETS if args.dataset == "all" else [args.dataset]
     results = {}
@@ -98,7 +106,7 @@ def main():
         print(f"         混淆矩阵:\n{svm_cm}")
 
     os.makedirs(os.path.join(OUTPUT_DIR, "results"), exist_ok=True)
-    out = os.path.join(OUTPUT_DIR, "results", "baselines.json")
+    out = os.path.join(OUTPUT_DIR, "results", args.out or "baselines.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
     print(f"\n结果已保存: {out}")

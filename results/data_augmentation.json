@@ -1,0 +1,236 @@
+[
+  {
+    "strategy": "delete",
+    "model": "textcnn",
+    "train_size": 6212,
+    "aug_size": 12424,
+    "best_val_acc": 0.8157,
+    "accuracy": 0.8069,
+    "macro_f1": 0.7553,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6275,
+        "val_acc": 0.6881
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5197,
+        "val_acc": 0.7771
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.452,
+        "val_acc": 0.8157
+      }
+    ]
+  },
+  {
+    "strategy": "swap",
+    "model": "textcnn",
+    "train_size": 6212,
+    "aug_size": 12424,
+    "best_val_acc": 0.8299,
+    "accuracy": 0.7812,
+    "macro_f1": 0.721,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5912,
+        "val_acc": 0.6907
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4946,
+        "val_acc": 0.7809
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4281,
+        "val_acc": 0.8299
+      }
+    ]
+  },
+  {
+    "strategy": "swap",
+    "model": "bilstm",
+    "train_size": 6212,
+    "aug_size": 12424,
+    "best_val_acc": 0.8376,
+    "accuracy": 0.7323,
+    "macro_f1": 0.7169,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5617,
+        "val_acc": 0.7693
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4527,
+        "val_acc": 0.8325
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3896,
+        "val_acc": 0.8376
+      }
+    ]
+  },
+  {
+    "strategy": "oversample",
+    "model": "textcnn",
+    "train_size": 6212,
+    "aug_size": 8520,
+    "best_val_acc": 0.7977,
+    "accuracy": 0.7735,
+    "macro_f1": 0.7586,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6621,
+        "val_acc": 0.643
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.569,
+        "val_acc": 0.7925
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.492,
+        "val_acc": 0.7977
+      }
+    ]
+  },
+  {
+    "strategy": "oversample",
+    "model": "bilstm",
+    "train_size": 6212,
+    "aug_size": 8520,
+    "best_val_acc": 0.8247,
+    "accuracy": 0.7194,
+    "macro_f1": 0.7138,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.668,
+        "val_acc": 0.7371
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4765,
+        "val_acc": 0.7848
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4155,
+        "val_acc": 0.8247
+      }
+    ]
+  },
+  {
+    "strategy": "all",
+    "model": "textcnn",
+    "train_size": 6212,
+    "aug_size": 20944,
+    "best_val_acc": 0.8505,
+    "accuracy": 0.8198,
+    "macro_f1": 0.794,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6164,
+        "val_acc": 0.7809
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4688,
+        "val_acc": 0.8312
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3887,
+        "val_acc": 0.8505
+      }
+    ]
+  },
+  {
+    "strategy": "all",
+    "model": "bilstm",
+    "train_size": 6212,
+    "aug_size": 20944,
+    "best_val_acc": 0.8479,
+    "accuracy": 0.7902,
+    "macro_f1": 0.774,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5424,
+        "val_acc": 0.8273
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.388,
+        "val_acc": 0.8351
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3344,
+        "val_acc": 0.8479
+      }
+    ]
+  },
+  {
+    "strategy": "delete",
+    "model": "bilstm",
+    "train_size": 6212,
+    "aug_size": 12424,
+    "best_val_acc": 0.8312,
+    "accuracy": 0.7812,
+    "macro_f1": 0.7438,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5761,
+        "val_acc": 0.7255
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4299,
+        "val_acc": 0.8183
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3721,
+        "val_acc": 0.8312
+      }
+    ]
+  },
+  {
+    "strategy": "all",
+    "model": "bert",
+    "train_size": 6212,
+    "aug_size": 20944,
+    "best_val_acc": 0.9098,
+    "accuracy": 0.8739,
+    "macro_f1": 0.8607,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.1951,
+        "val_acc": 0.9098
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0611,
+        "val_acc": 0.9046
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.029,
+        "val_acc": 0.9046
+      }
+    ]
+  }
+]

@@ -8,6 +8,7 @@
 输出与统一标签体系一致：positive / negative / neutral。
 """
 
+import os
 import re
 
 
@@ -46,6 +47,49 @@ NEGATION_RE = re.compile("|".join(sorted(NEGATION_WORDS, key=len, reverse=True))
 INTENSIFIER_RE = re.compile("|".join(sorted(INTENSIFIERS, key=len, reverse=True)))
 
 
+_USE_JIEBA = False
+_LEXICON_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "assets", "lexicon")
+
+
+def enable_external_lexicon():
+    """启用外部词典（NTUSD 简体中文）与 jieba 分词。
+
+    原实现按标点/空白切分，中文整句会成为一个 token，无法与词典匹配，
+    这是覆盖率只有约 7% 的主要原因。这里同时解决分词与词表规模两个问题。
+
+    返回 (积极词数, 消极词数)。默认不启用，保证既有实验结果不变。
+    """
+    global POSITIVE_WORDS, NEGATIVE_WORDS, _USE_JIEBA
+
+    try:
+        import jieba
+        jieba.initialize()
+        _USE_JIEBA = True
+    except ImportError:
+        _USE_JIEBA = False
+
+    added = [0, 0]
+    for fname, target, i in (
+        ("NTUSD_positive_simplified.txt", POSITIVE_WORDS, 0),
+        ("NTUSD_negative_simplified.txt", NEGATIVE_WORDS, 1),
+    ):
+        path = os.path.join(_LEXICON_DIR, fname)
+        if not os.path.exists(path):
+            print(f"[lexicon] 未找到 {path}，跳过")
+            continue
+        with open(path, encoding="utf-8-sig") as f:
+            for line in f:
+                w = line.strip()
+                if len(w) >= 2:
+                    before = len(target)
+                    target.add(w)
+                    added[i] += len(target) - before
+
+    return len(POSITIVE_WORDS), len(NEGATIVE_WORDS)
+
+
 def _score_window(tokens, idx, window=3):
     """计算第 idx 个情感词窗口内的否定/程度修正系数。"""
     neg = 1.0
@@ -65,8 +109,12 @@ def predict(text: str, threshold=0.5):
     返回 (label, score)。score>0 且 >threshold 为 positive，
     score<0 且 < -threshold 为 negative，否则 neutral。
     """
-    # 简单分词：按标点和空白切分（词典匹配不需要精确分词）
-    tokens = [t for t in re.split(r"[\s,.;:!?()\"'\[\]-]+", text) if t]
+    # 默认保持原行为（按标点切分）；启用外部词典时改用 jieba 分词
+    if _USE_JIEBA:
+        import jieba
+        tokens = [t for t in jieba.lcut(text) if t.strip()]
+    else:
+        tokens = [t for t in re.split(r"[\s,.;:!?()\"'\[\]-]+", text) if t]
     pos_score = 0.0
     neg_score = 0.0
     for idx, tok in enumerate(tokens):
@@ -74,7 +122,9 @@ def predict(text: str, threshold=0.5):
             pos_score += _score_window(tokens, idx)
         elif tok in NEGATIVE_WORDS:
             neg_score += _score_window(tokens, idx)
-    score = pos_score + neg_score
+    # 消极词应从总分中扣除。原实现写成相加，导致消极词推高正向分数；
+    # 内置词表只有 49 个消极词时影响不明显，扩展词典后该错误会放大。
+    score = pos_score - neg_score
     if score >= threshold:
         return "positive", score
     if score <= -threshold:

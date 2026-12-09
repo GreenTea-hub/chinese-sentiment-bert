@@ -2,13 +2,13 @@
   "table": {
     "lexicon": {
       "chnsenticorp": {
-        "accuracy": 0.6111111111111112,
-        "macro_f1": 0.5871860211139425,
+        "accuracy": 0.5,
+        "macro_f1": 0.4449942900647126,
         "coverage": 0.0695
       },
       "weibo": {
-        "accuracy": 0.5927174645987863,
-        "macro_f1": 0.5363706004140787,
+        "accuracy": 0.6891436277815239,
+        "macro_f1": 0.6692155431143806,
         "coverage": 0.0742
       }
     },
@@ -98,6 +98,12 @@
     "curve_bilstm_chnsenticorp.png",
     "curve_bilstm_weibo.png",
     "curve_textcnn_chnsenticorp.png",
-    "curve_textcnn_weibo.png"
+    "curve_textcnn_weibo.png",
+    "pr_bert_chnsenticorp.png",
+    "pr_bert_weibo.png",
+    "pr_bilstm_chnsenticorp.png",
+    "pr_bilstm_weibo.png",
+    "pr_textcnn_chnsenticorp.png",
+    "pr_textcnn_weibo.png"
   ]
 }
