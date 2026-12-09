@@ -1,0 +1,58 @@
+[
+  {
+    "domain": "restaurant",
+    "with_aspect": true,
+    "n_test_each_fold": 745,
+    "folds": [
+      0.5865,
+      0.5432,
+      0.6184,
+      0.5759,
+      0.6067
+    ],
+    "mean": 0.5862,
+    "std": 0.0292
+  },
+  {
+    "domain": "restaurant",
+    "with_aspect": false,
+    "n_test_each_fold": 745,
+    "folds": [
+      0.5905,
+      0.5344,
+      0.6253,
+      0.5734,
+      0.604
+    ],
+    "mean": 0.5855,
+    "std": 0.0343
+  },
+  {
+    "domain": "laptop",
+    "with_aspect": true,
+    "n_test_each_fold": 521,
+    "folds": [
+      0.3646,
+      0.4046,
+      0.3403,
+      0.3675,
+      0.38
+    ],
+    "mean": 0.3714,
+    "std": 0.0235
+  },
+  {
+    "domain": "laptop",
+    "with_aspect": false,
+    "n_test_each_fold": 521,
+    "folds": [
+      0.5175,
+      0.4644,
+      0.4181,
+      0.4551,
+      0.4683
+    ],
+    "mean": 0.4647,
+    "std": 0.0356
+  }
+]
