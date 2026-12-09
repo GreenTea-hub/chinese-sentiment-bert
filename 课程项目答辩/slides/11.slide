@@ -8,10 +8,10 @@
       <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>四条结论</Text>
       <Box style={{ height: 12 }} />
       <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
-        ① 酒店评论 BERT 领先，微博轻量模型反超<br />
-        ② 冻结前 6 层不掉点，参数减少 42%<br />
-        ③ ABSA 中极性监督反而拖累抽取<br />
-        ④ 联合训练优于流水线 11–12 点
+        ① 酒店 BERT 领先，微博轻量模型反超<br />
+        ② 冻结前 6 层不掉点，三预训练模型差 0.5 点内<br />
+        ③ ABSA 极性监督拖累抽取 +10~26 点<br />
+        ④ 联合优于流水线 11–12 点；数据增强对 BERT 无益
       </Text>
     </Box>
     <Box style={{ flex: 1, padding: 18, background: '#F7F9FC', borderRadius: 6 }}>
@@ -21,8 +21,8 @@
         二分类无中性；ABSA 仅英文有效<br />
         官方测试集无极性金标注<br />
         weibo 测试集 1.68% 与训练集重复<br />
-        消融两组为单折，只作方向参考<br />
-        预训练对比仅 3 轮
+        配置 3 epoch 实际第 1 轮即早停<br />
+        微调数据偏旧，缺网络新词专项
       </Text>
     </Box>
     <Box style={{ flex: 1, padding: 18, background: '#F7F9FC', borderRadius: 6 }}>
@@ -30,9 +30,9 @@
       <Box style={{ height: 12 }} />
       <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
         三分类与中性样本补充<br />
-        反讽 / 隐式情感专项与数据增强<br />
-        词典覆盖度扩充（当前约 7%）<br />
-        电商评论、SemEval-2016 等数据<br />
+        反讽、网络新词专项验证<br />
+        更长时间训练下的模型对比<br />
+        COTE-DP 中文电商 ABSA 数据<br />
         中文 ABSA 语料与模型
       </Text>
     </Box>

@@ -32,9 +32,10 @@
   </Box>
   <Box style={{ height: 18 }} />
   <Box style={{ padding: 14, background: '#F7F9FC', borderLeft: '5px solid #1E4FA8' }}>
-    <Text style={{ fontSize: 19, color: '#1A2230' }}>
-      传统基线 TD-LSTM / ATAE-LSTM 为 0.37–0.59，BERT 联合模型 0.74–0.76（同口径）。
-      联合训练共享上下文表示；拆成流水线后误差沿抽取→极性累积。
+    <Text style={{ fontSize: 18, color: '#1A2230' }}>
+      传统基线 TD-LSTM / ATAE-LSTM 为 0.37–0.59，BERT 联合模型 0.74–0.76。
+      另有"有无方面信息"消融：Restaurant 无差异，Laptop 去掉方面信息反高 9.3 点
+      （目标词表示引入噪声）。均指向：联合训练共享上下文、拆开则误差累积。
     </Text>
   </Box>
   <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>

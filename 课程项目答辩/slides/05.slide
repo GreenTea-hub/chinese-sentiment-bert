@@ -5,24 +5,25 @@
   <Box style={{ height: 20 }} />
   {[
     ['方法', 'ChnSentiCorp Acc', 'Macro-F1', 'weibo Acc', 'Macro-F1'],
-    ['情感词典规则法', '0.611', '0.587', '0.593', '0.536'],
+    ['词典（内置，修正后）', '0.500', '0.445', '0.689', '0.669'],
+    ['词典（NTUSD+jieba）', '0.745', '0.727', '0.786', '0.763'],
     ['TF-IDF + SVM', '0.870', '0.856', '0.966', '0.966'],
     ['TextCNN', '0.785', '0.712', '0.981', '0.981'],
     ['BiLSTM', '0.794', '0.741', '0.978', '0.978'],
     ['BERT 微调', '0.888', '0.873', '0.976', '0.976'],
   ].map((row, i) => (
-    <Box key={i} style={{ flexDirection: 'row', height: 60, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i === 5 ? '#E8EFF8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF')) }}>
-      <Box style={{ width: 320, paddingLeft: 12 }}><Text style={{ fontSize: 20, fontWeight: i === 0 || i === 5 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+    <Box key={i} style={{ flexDirection: 'row', height: 50, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i === 6 ? '#E8EFF8' : (i % 2 === 0 ? '#F7F9FC' : '#FFFFFF')) }}>
+      <Box style={{ width: 320, paddingLeft: 12 }}><Text style={{ fontSize: 18, fontWeight: i === 0 || i === 6 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
       {row.slice(1).map((v, j) => (
-        <Box key={j} style={{ flex: 1 }}><Text style={{ fontSize: 20, color: i === 0 ? '#FFFFFF' : '#1A2230', fontWeight: (i === 5 || (i === 3 && j === 0)) ? 'bold' : 'normal' }}>{v}</Text></Box>
+        <Box key={j} style={{ flex: 1 }}><Text style={{ fontSize: 18, color: i === 0 ? '#FFFFFF' : '#1A2230', fontWeight: (i === 6 || (i === 4 && j === 0)) ? 'bold' : 'normal' }}>{v}</Text></Box>
       ))}
     </Box>
   ))}
-  <Box style={{ height: 26 }} />
-  <Box style={{ padding: 18, background: '#E8EFF8', borderLeft: '5px solid #1E4FA8' }}>
-    <Text style={{ fontSize: 21, color: '#1A2230' }}>
+  <Box style={{ height: 20 }} />
+  <Box style={{ padding: 14, background: '#E8EFF8', borderLeft: '5px solid #1E4FA8' }}>
+    <Text style={{ fontSize: 18, color: '#1A2230' }}>
       酒店评论表达含蓄，BERT 领先 BiLSTM 9.4 点；微博文本短、情感直白，TextCNN 反超 BERT。
-      SVM 在微博达 0.966，TF-IDF 对直白情感已足够。词典法覆盖率不足 8%，只作对照。
+      词典法修正符号错误并引入 NTUSD 后覆盖率 7%→80–89%，仍明显低于有监督方法（只对判定样本计算）。
     </Text>
   </Box>
   <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
