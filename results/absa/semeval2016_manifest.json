@@ -1,0 +1,17 @@
+{
+  "source": "hf-mirror datasets/NEUDM/absa-quad (Rest15+Rest16)",
+  "splits": {
+    "train": {
+      "sentences": 2098,
+      "aspect_terms": 2625,
+      "sentences_without_aspect": 508,
+      "unmatched_terms": 0
+    },
+    "test": {
+      "sentences": 1081,
+      "aspect_terms": 1197,
+      "sentences_without_aspect": 302,
+      "unmatched_terms": 0
+    }
+  }
+}

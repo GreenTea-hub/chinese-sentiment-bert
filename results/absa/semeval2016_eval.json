@@ -1,0 +1,13 @@
+{
+  "run_id": "rest",
+  "ckpt": "outputs/absa_joint_restaurant.pt",
+  "test_file": "data/processed/semeval2016/test.jsonl",
+  "n_sentences": 1081,
+  "ate_precision": 0.4014,
+  "ate_recall": 0.665,
+  "ate_f1": 0.5006,
+  "aspect_precision": 0.3379,
+  "aspect_recall": 0.5597,
+  "aspect_f1": 0.4214,
+  "has_polarity_gold": true
+}
