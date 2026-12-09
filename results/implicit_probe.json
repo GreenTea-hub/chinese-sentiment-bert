@@ -1,0 +1,37 @@
+{
+  "probe_size": 50,
+  "lexicon_hitrate": {
+    "total_tokens": 690,
+    "emotion_tokens": 18,
+    "emotion_ratio": 0.0261,
+    "sentences_with_emotion_word": 15,
+    "total_sentences": 50
+  },
+  "models": [
+    {
+      "model": "textcnn",
+      "accuracy": 0.6,
+      "positive_acc": 0.4,
+      "negative_acc": 0.8
+    },
+    {
+      "model": "bilstm",
+      "accuracy": 0.62,
+      "positive_acc": 0.96,
+      "negative_acc": 0.28
+    },
+    {
+      "model": "bert",
+      "accuracy": 0.84,
+      "positive_acc": 0.84,
+      "negative_acc": 0.84
+    },
+    {
+      "model": "lexicon(NTUSD)",
+      "accuracy": 0.8571,
+      "decided": 14,
+      "positive_acc": null,
+      "negative_acc": null
+    }
+  ]
+}
