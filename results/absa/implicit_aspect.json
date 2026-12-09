@@ -1,0 +1,22 @@
+{
+  "restaurant": {
+    "abstract": {
+      "gold_num": 215,
+      "span_hit_rate": 0.9767
+    },
+    "concrete": {
+      "gold_num": 468,
+      "span_hit_rate": 0.9615
+    }
+  },
+  "laptop": {
+    "abstract": {
+      "gold_num": 16,
+      "span_hit_rate": 1.0
+    },
+    "concrete": {
+      "gold_num": 419,
+      "span_hit_rate": 0.9045
+    }
+  }
+}
