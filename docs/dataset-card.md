@@ -67,6 +67,22 @@ GitHub 镜像）均不存在该文件。
 星级映射规则（3 星以下记负、4 星以上记正）本身带噪声，且样本量仅 119 条、
 正类占 91%。该数据只用于观察跨领域泛化趋势，不作为模型优劣的判据。
 
+### 4.4 情感词典覆盖率的历史口径问题
+
+词典法基线原实现按标点切词，中文整句成为单个 token，无法与词表匹配，判定覆盖率
+仅 6.95%（ChnSentiCorp）/ 7.42%（weibo）。此外 `predict()` 曾写成
+`score = pos_score + neg_score`，而 neg_score 为正数累加，等于消极词在推高正向
+得分——内置词表仅 49 个消极词时被低覆盖率掩盖。**此前报告中的词典法数字
+（0.611/0.587、0.593/0.536）作废**，以 `docs/exp/classifier.md` 第九节为准。
+
+引入 NTUSD 简体词典并改用 jieba 分词后，覆盖率升至 88.67% / 79.97%，判定子集
+Acc/Macro-F1 为 0.745/0.727、0.786/0.763。词表文件见 `assets/lexicon/`，来源为
+台湾大学 NLP 实验室，经 `WfishingY/SentimentAnalysisDictionary` 获取，仅用于对照实验。
+
+补充数据集来源：京东商品评论见 ModelScope `DAMO_NLP/jd`（Apache-2.0）；
+SemEval-2016 Task 5 经 `NEUDM/absa-quad` 的 Rest15+Rest16 子集获取，
+转换脚本 `scripts/prepare_semeval2016.py`。
+
 ## 五、获取与校验
 
 ```bash
