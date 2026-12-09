@@ -62,9 +62,14 @@ def bench_classifier(model_name, dataset, device, n, batch):
         lat.append(time.perf_counter() - t)
     lat.sort()
 
-    t = time.perf_counter()
-    predict_labels(model, items[:batch], model_name, ckpt, device)
-    batch_sec = time.perf_counter() - t
+    # 批量计时重复多次取中位数：单次测量受调度/kernel 初始化影响可差数倍
+    batch_times = []
+    for _ in range(5):
+        t = time.perf_counter()
+        predict_labels(model, items[:batch], model_name, ckpt, device)
+        batch_times.append(time.perf_counter() - t)
+    batch_times.sort()
+    batch_sec = batch_times[len(batch_times) // 2]
 
     return {
         "task": "classification", "model": model_name, "dataset": dataset,

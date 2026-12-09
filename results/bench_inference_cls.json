@@ -4,77 +4,77 @@
     "model": "textcnn",
     "dataset": "chnsenticorp",
     "device": "cuda",
-    "load_sec": 0.183,
+    "load_sec": 0.115,
     "params_m": 3.75,
     "size_mb": 15.57,
     "latency_p50_ms": 0.9,
-    "latency_p90_ms": 1.4,
+    "latency_p90_ms": 1.9,
     "batch": 32,
-    "throughput_sps": 1155.4
+    "throughput_sps": 4214.4
   },
   {
     "task": "classification",
     "model": "bilstm",
     "dataset": "chnsenticorp",
     "device": "cuda",
-    "load_sec": 0.063,
+    "load_sec": 0.049,
     "params_m": 5.97,
     "size_mb": 24.45,
-    "latency_p50_ms": 10.1,
-    "latency_p90_ms": 11.7,
+    "latency_p50_ms": 9.8,
+    "latency_p90_ms": 10.6,
     "batch": 32,
-    "throughput_sps": 1387.1
+    "throughput_sps": 1790.8
   },
   {
     "task": "classification",
     "model": "bert",
     "dataset": "chnsenticorp",
     "device": "cuda",
-    "load_sec": 18.832,
+    "load_sec": 5.719,
     "params_m": 102.27,
     "size_mb": 409.14,
-    "latency_p50_ms": 42.1,
-    "latency_p90_ms": 44.2,
+    "latency_p50_ms": 40.8,
+    "latency_p90_ms": 46.1,
     "batch": 32,
-    "throughput_sps": 252.9
+    "throughput_sps": 275.8
   },
   {
     "task": "classification",
     "model": "textcnn",
     "dataset": "weibo",
     "device": "cuda",
-    "load_sec": 0.062,
+    "load_sec": 0.058,
     "params_m": 6.55,
     "size_mb": 27.17,
-    "latency_p50_ms": 1.0,
-    "latency_p90_ms": 1.4,
+    "latency_p50_ms": 0.9,
+    "latency_p90_ms": 1.8,
     "batch": 32,
-    "throughput_sps": 5206.0
+    "throughput_sps": 6256.4
   },
   {
     "task": "classification",
     "model": "bilstm",
     "dataset": "weibo",
     "device": "cuda",
-    "load_sec": 0.071,
+    "load_sec": 0.067,
     "params_m": 8.77,
     "size_mb": 36.05,
-    "latency_p50_ms": 10.6,
-    "latency_p90_ms": 12.2,
+    "latency_p50_ms": 9.8,
+    "latency_p90_ms": 10.9,
     "batch": 32,
-    "throughput_sps": 1850.2
+    "throughput_sps": 2092.1
   },
   {
     "task": "classification",
     "model": "bert",
     "dataset": "weibo",
     "device": "cuda",
-    "load_sec": 0.638,
+    "load_sec": 0.651,
     "params_m": 102.27,
     "size_mb": 409.14,
-    "latency_p50_ms": 39.6,
-    "latency_p90_ms": 42.8,
+    "latency_p50_ms": 40.7,
+    "latency_p90_ms": 44.7,
     "batch": 32,
-    "throughput_sps": 258.3
+    "throughput_sps": 281.6
   }
 ]
