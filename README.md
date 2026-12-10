@@ -67,25 +67,33 @@
 ├── scripts/
 │   ├── setup_env.ps1           # 一键环境配置
 │   ├── prepare_data.py  download_data.py   # 数据下载与整理（SHA256）
+│   ├── prepare_jd.py           # 京东商品评论清洗（ModelScope DAMO_NLP/jd）
 │   ├── crawl_douban.py  convert_douban.py  # 豆瓣补充数据
-│   ├── run_baselines.py        # 词典法 + SVM
+│   ├── check_data.py           # 数据一致性与跨划分泄漏检查
+│   ├── run_baselines.py        # 词典法（内置/NTUSD）+ SVM
 │   ├── eval_matrix.py          # 分类评测矩阵与混淆矩阵
 │   ├── plot_curves.py  plot_pr_curve.py    # 训练曲线 / PR 曲线
 │   ├── aggregate_results.py    # 汇总结果表
 │   ├── ablation_bert.py        # BERT 消融
-│   ├── compare_pretrained.py   # 预训练模型对比
-│   ├── transfer_eval.py        # 跨领域迁移
-│   ├── prepare_semeval.py      # SemEval 官方划分与 5 折
+│   ├── hparam_grid.py          # 超参网格（lr × batch × epoch）
+│   ├── compare_pretrained.py   # 三预训练模型对比
+│   ├── transfer_eval.py  transfer_eval_jd.py  # 豆瓣 / 京东跨领域迁移
+│   ├── data_augmentation.py    # 数据增强（删词/换序/过采样）
+│   ├── implicit_probe_eval.py  # 隐式情感探针集评测
+│   ├── bench_inference.py      # 分类 + ABSA 推理效率基准
+│   ├── prepare_semeval.py      # SemEval-2014 官方划分与 5 折
+│   ├── prepare_semeval2016.py  # SemEval-2016（Rest15+16）转换
 │   ├── run_absa_eval.py        # ABSA 双口径评测驱动
-│   ├── train_absa_baseline.py  # （见 src/）ABSA 基线入口
 │   ├── absa_error_analysis.py  # 误差归因
-│   ├── absa_polarity_accuracy.py
-│   ├── compare_joint_pipeline.py
+│   ├── absa_polarity_accuracy.py  # 方面情感分类准确率
+│   ├── compare_joint_pipeline.py  # 联合训练 vs 流水线
+│   ├── aspect_info_ablation.py    # 有无方面信息消融
+│   ├── implicit_aspect_analysis.py  # 隐式方面分析
 │   ├── summarize_absa_ablation.py
-│   ├── log_absa_run.py  bench_inference.py
-│   ├── check_data.py           # 数据一致性与跨划分泄漏检查
-│   └── batch_predict.py        # 离线批量预测
-├── tests/                      # 62 项 unittest
+│   ├── log_absa_run.py
+│   ├── batch_predict.py        # 离线批量预测
+│   └── make_docx.py  make_progress_report.py  md2docx.py  # 文档转换
+├── tests/                      # 75 项 unittest
 ├── .github/workflows/ci.yml    # push/PR 自动测试
 ├── results/                    # 指标、图表、实验台账
 ├── requirements.txt
@@ -120,9 +128,30 @@ $env:HF_HOME = "$PWD\.hf_cache"; $env:HF_HUB_OFFLINE = "1"
 .venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
+**进阶实验**（复现报告中的补充结果，脚本均可 `--help` 查看参数）：
+
+```powershell
+# 分类侧
+.venv\Scripts\python.exe scripts\hparam_grid.py --device cuda
+.venv\Scripts\python.exe scripts\compare_pretrained.py --reuse --device cuda
+.venv\Scripts\python.exe scripts\transfer_eval_jd.py --device cuda
+.venv\Scripts\python.exe scripts\run_baselines.py --extended --out baselines_extended.json
+.venv\Scripts\python.exe scripts\data_augmentation.py --strategy all --model textcnn --device cuda
+.venv\Scripts\python.exe scripts\implicit_probe_eval.py --device cuda
+.venv\Scripts\python.exe scripts\bench_inference.py --only cls --device cuda --tag _cls
+
+# ABSA 侧
+.venv\Scripts\python.exe scripts\prepare_semeval2016.py
+.venv\Scripts\python.exe scripts\aspect_info_ablation.py --device cuda
+.venv\Scripts\python.exe scripts\implicit_aspect_analysis.py --device cuda
+.venv\Scripts\python.exe scripts\absa_polarity_accuracy.py --device cuda
+```
+
 **离线运行注意**：本机无法访问 HuggingFace 官方站，必须先设置
 `HF_HOME=<项目>/.hf_cache` 与 `HF_HUB_OFFLINE=1`，否则加载模型会报
 `OSError: Can't load the configuration`。驱动脚本已自动注入。
+`chinese-bert-wwm-ext` / `chinese-roberta-wwm-ext` 需从 hf-mirror 直链下载
+到 `.hf_cache/manual/hfl/`（约 393MB × 2），下载方式见 `docs/exp/classifier.md`。
 
 ## 数据集
 
@@ -131,11 +160,15 @@ $env:HF_HOME = "$PWD\.hf_cache"; $env:HF_HUB_OFFLINE = "1"
 | ChnSentiCorp_htl_all | 7,766 条（8:1:1） | 情感极性分类（测试 777 条） |
 | weibo_senti_100k | 100k 训练 + 19,988 测试 | 情感极性分类 |
 | SemEval-2014 Task 4 | Restaurant 3041+800 / Laptop 3045+800 | 方面级情感分析 |
+| SemEval-2016 Task 5（Rest15+16） | 2098 训练 / 1081 测试 | ABSA 跨年份评测 |
+| 京东商品评论（DAMO_NLP/jd） | 45,009 训练 / 4,988 测试 | 电商领域迁移验证 |
 | 豆瓣电影短评 | 119 条（星级弱标签） | 跨领域泛化验证 |
+| 隐式情感探针集 | 人工构造 50 条（正负各半） | 隐式表达专项评测 |
 
-`data/raw/` 与 `data/processed/` 不入库，由 `scripts/prepare_data.py` 统一生成。
-已知数据问题（weibo 测试集 1.68% 与训练集重复、SemEval 官方测试集缺极性标注）
-见 `docs/dataset-card.md`。
+`data/raw/` 与 `data/processed/` 不入库，由 `scripts/prepare_data.py`、
+`scripts/prepare_jd.py`、`scripts/prepare_semeval2016.py` 分别生成。
+已知数据问题（weibo 测试集 1.68% 与训练集重复、SemEval-2014 官方测试集缺极性
+标注）见 `docs/dataset-card.md`。
 
 ## 文档索引
 
@@ -144,8 +177,8 @@ $env:HF_HOME = "$PWD\.hf_cache"; $env:HF_HUB_OFFLINE = "1"
 | `docs/开题报告-情感分析系统.md` | 选题背景、方案、分工 |
 | `docs/项目进展报告.md` | 中期进展与初步结果 |
 | `docs/最终报告.md` | 完整实验汇总、结论与展望 |
-| `docs/exp/classifier.md` | 分类：主结果、消融、预训练模型对比、跨领域迁移 |
-| `docs/exp/absa.md` | ABSA：双口径评测、消融、误差归因、基线对比 |
+| `docs/exp/classifier.md` | 分类：主结果、消融、超参网格、三模型对比、京东/豆瓣迁移、数据增强、隐式探针、词典法 |
+| `docs/exp/absa.md` | ABSA：双口径评测、五折、极性/方面信息消融、传统基线、联合vs流水线、隐式方面、SemEval-2016、误差归因 |
 | `docs/exp/system.md` | 系统：分层、接口、性能、已知限制 |
 | `docs/dataset-card.md` / `docs/model-card.md` | 数据与模型卡 |
 
