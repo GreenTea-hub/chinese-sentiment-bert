@@ -22,21 +22,26 @@
   <Box style={{ height: 24 }} />
   <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>中文预训练模型对比</Text>
   <Box style={{ height: 10 }} />
-  <Box style={{ flexDirection: 'row', gap: 20 }}>
-    <Box style={{ flex: 1, padding: 14, background: '#E8EFF8', borderRadius: 6 }}>
-      <Text style={{ fontSize: 21, color: '#1A2230' }}>bert-base-chinese</Text>
-      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#1E4FA8' }}>0.8880 / 0.8732</Text>
+  <Box style={{ flexDirection: 'row', gap: 12 }}>
+    <Box style={{ flex: 1, padding: 12, background: '#E8EFF8', borderRadius: 6 }}>
+      <Text style={{ fontSize: 17, color: '#1A2230' }}>bert-base-chinese</Text>
+      <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#1E4FA8' }}>0.8880 / 0.8732</Text>
     </Box>
-    <Box style={{ flex: 1, padding: 14, background: '#F7F9FC', borderRadius: 6 }}>
-      <Text style={{ fontSize: 21, color: '#1A2230' }}>chinese-roberta-wwm-ext</Text>
-      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#4A5568' }}>0.8829 / 0.8681</Text>
+    <Box style={{ flex: 1, padding: 12, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 17, color: '#1A2230' }}>chinese-roberta-wwm-ext</Text>
+      <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#4A5568' }}>0.8829 / 0.8681</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 12, background: '#F7F9FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 17, color: '#1A2230' }}>chinese-bert-wwm-ext</Text>
+      <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#4A5568' }}>0.8829 / 0.8676</Text>
     </Box>
   </Box>
-  <Box style={{ height: 18 }} />
-  <Box style={{ padding: 14, background: '#FFFFFF', borderLeft: '5px solid #D9534F' }}>
-    <Text style={{ fontSize: 20, color: '#1A2230' }}>
-      预训练权重贡献 6.0 点 Acc / 8.9 点 F1；冻结前 6 层不掉点且参数减少 42%；
-      RoBERTa-wwm-ext 未超越 BERT，支持主模型选型。
+  <Box style={{ height: 14 }} />
+  <Box style={{ padding: 12, background: '#FFFFFF', borderLeft: '5px solid #D9534F' }}>
+    <Text style={{ fontSize: 18, color: '#1A2230' }}>
+      预训练权重贡献 6.0 点 Acc / 8.9 点 F1；冻结前 6 层不掉点、参数减 42%。
+      三模型差距均在 0.5 点内（wwm 未超越 BERT），超参网格 2e-5+b16 最优。
+      注：配置记 3 epoch，实际验证第 1 轮达峰后早停。
     </Text>
   </Box>
   <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>

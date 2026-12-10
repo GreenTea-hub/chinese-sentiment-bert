@@ -1,37 +1,42 @@
 <Slide style={{ width: 1280, height: 720, padding: 60, background: '#FFFFFF' }}>
-  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>跨领域迁移：酒店 → 豆瓣</Text>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#1E4FA8' }}>跨领域迁移：豆瓣与京东</Text>
   <Box style={{ height: 10 }} />
   <Box style={{ width: '100%', height: 1, background: '#1E4FA8' }} />
-  <Box style={{ height: 34 }} />
-  <Text style={{ fontSize: 22, color: '#4A5568' }}>
-    酒店评论训练的 BERT 直接评测豆瓣电影短评（119 条，剔除 6 条中性后 113 条二分类）
-  </Text>
-  <Box style={{ height: 26 }} />
-  <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 60 }}>
+  <Box style={{ height: 24 }} />
+  <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>酒店 BERT → 豆瓣短评（113 条弱标签）</Text>
+  <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 50, marginTop: 8 }}>
     <Box>
-      <Text style={{ fontSize: 18, color: '#4A5568' }}>域内 Accuracy</Text>
-      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#3D7BD9' }}>0.888</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>域内 Accuracy</Text>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#3D7BD9' }}>0.888</Text>
     </Box>
     <Box>
-      <Text style={{ fontSize: 18, color: '#4A5568' }}>跨域 Accuracy</Text>
-      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#D9534F' }}>0.708</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>豆瓣 Accuracy</Text>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#D9534F' }}>0.708</Text>
     </Box>
     <Box>
-      <Text style={{ fontSize: 18, color: '#4A5568' }}>跨域 Macro-F1</Text>
-      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#1E4FA8' }}>0.557</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>豆瓣 Macro-F1</Text>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#1E4FA8' }}>0.557</Text>
     </Box>
   </Box>
-  <Box style={{ height: 40 }} />
-  <Box style={{ padding: 20, background: '#E8EFF8', borderRadius: 6 }}>
-    <Text style={{ fontSize: 22, color: '#1A2230' }}>
-      准确率下降 18 点，Macro-F1 下降 31 点。豆瓣正类占 91%，模型明显偏向判正；
-      负类召回 0.700。豆瓣为星级弱标签，只作泛化趋势参考。
-    </Text>
-  </Box>
-  <Box style={{ height: 20 }} />
-  <Box style={{ padding: 16, background: '#F7F9FC', borderLeft: '5px solid #1E4FA8' }}>
-    <Text style={{ fontSize: 21, color: '#1A2230' }}>
-      判断：单领域微调不足以支撑跨平台部署，上线前需目标领域标注数据或领域适配。
+  <Box style={{ height: 22 }} />
+  <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>→ 京东商品评论（4,988 条规范测试集，Acc / Macro-F1）</Text>
+  {[
+    ['源领域', 'TextCNN', 'BiLSTM', 'BERT'],
+    ['酒店（ChnSentiCorp）', '0.685 / 0.677', '0.664 / 0.642', '0.872 / 0.872'],
+    ['微博（weibo）', '0.551 / 0.550', '0.534 / 0.533', '0.663 / 0.635'],
+  ].map((row, i) => (
+    <Box key={i} style={{ flexDirection: 'row', height: 40, alignItems: 'center', background: i === 0 ? '#1E4FA8' : (i % 2 ? '#F7F9FC' : '#FFFFFF') }}>
+      <Box style={{ width: 360, paddingLeft: 12 }}><Text style={{ fontSize: 17, fontWeight: i === 0 ? 'bold' : 'normal', color: i === 0 ? '#FFFFFF' : '#1A2230' }}>{row[0]}</Text></Box>
+      {row.slice(1).map((v, j) => (
+        <Box key={j} style={{ flex: 1 }}><Text style={{ fontSize: 17, color: i === 0 ? '#FFFFFF' : '#1A2230', fontWeight: (i === 1 && j === 2) ? 'bold' : 'normal' }}>{v}</Text></Box>
+      ))}
+    </Box>
+  ))}
+  <Box style={{ height: 16 }} />
+  <Box style={{ padding: 14, background: '#E8EFF8', borderLeft: '5px solid #1E4FA8' }}>
+    <Text style={{ fontSize: 18, color: '#1A2230' }}>
+      领域相似度决定下降幅度：酒店→电商同为长文本评价，BERT 仅 0.888→0.872；
+      微博短文本口语迁移则崩塌。轻量模型跨域更严重（TextCNN 0.981→0.685），BERT 更稳健。
     </Text>
   </Box>
   <Box style={{ position: 'absolute', bottom: 20, left: 60 }}><Text style={{ fontSize: 14, color: '#4A5568' }}>人工智能导论课程项目</Text></Box>
